@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Binh Thư Yếu Lược Pickleball - Bộ Hai Quyển Đồ Họa</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 8mm;
+            background: #ead4a4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Times New Roman", Times, serif;
+            background: #ead4a4;
+            color: #24170f;
+        }
+
+        .visual-page {
+            page-break-after: always;
+            position: relative;
+            min-height: 190mm;
+            padding: 10mm;
+            border: 4px double #6f2b14;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(255,255,255,0.45), transparent 22%),
+                radial-gradient(circle at 80% 80%, rgba(142,84,28,0.12), transparent 28%),
+                linear-gradient(135deg, #f5e4bc 0%, #ead19a 52%, #f4e2b8 100%);
+            overflow: hidden;
+        }
+
+        .visual-page::before,
+        .visual-page::after {
+            content: "";
+            position: absolute;
+            left: 6mm;
+            right: 6mm;
+            height: 9mm;
+            border-top: 2px solid #7e3b18;
+            border-bottom: 1px solid #b98743;
+            background:
+                repeating-linear-gradient(90deg, transparent 0 12px, rgba(126,59,24,0.25) 12px 14px),
+                linear-gradient(#f7e9c2, #d5a96a);
+            opacity: 0.85;
+        }
+
+        .visual-page::before {
+            top: 4mm;
+        }
+
+        .visual-page::after {
+            bottom: 4mm;
+        }
+
+        .corner {
+            position: absolute;
+            width: 34mm;
+            height: 18mm;
+            border-color: #7e3b18;
+            opacity: 0.8;
+        }
+
+        .corner.tl { top: 7mm; left: 7mm; border-top: 3px double #7e3b18; border-left: 3px double #7e3b18; }
+        .corner.tr { top: 7mm; right: 7mm; border-top: 3px double #7e3b18; border-right: 3px double #7e3b18; }
+        .corner.bl { bottom: 7mm; left: 7mm; border-bottom: 3px double #7e3b18; border-left: 3px double #7e3b18; }
+        .corner.br { bottom: 7mm; right: 7mm; border-bottom: 3px double #7e3b18; border-right: 3px double #7e3b18; }
+
+        .title-scroll {
+            position: relative;
+            z-index: 1;
+            width: 72%;
+            margin: 0 auto 7mm auto;
+            padding: 4mm 8mm;
+            text-align: center;
+            border: 3px double #7e3b18;
+            background: linear-gradient(#f9e9bd, #dcb36f);
+            box-shadow: 0 2px 0 rgba(90,47,18,0.25);
+        }
+
+        .title-scroll::before,
+        .title-scroll::after {
+            content: "";
+            position: absolute;
+            top: -6mm;
+            width: 10mm;
+            height: 26mm;
+            border: 2px solid #7e3b18;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #b98647, #f2d18b, #9c632c);
+        }
+
+        .title-scroll::before { left: -7mm; }
+        .title-scroll::after { right: -7mm; }
+
+        h1 {
+            margin: 0;
+            font-size: 24pt;
+            line-height: 1.08;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0d0b09;
+        }
+
+        h2 {
+            margin: 0 0 4mm 0;
+            font-size: 17pt;
+            text-transform: uppercase;
+            color: #0d0b09;
+            border-bottom: 2px solid #7e3b18;
+            padding-bottom: 2mm;
+        }
+
+        h3 {
+            margin: 0 0 2mm 0;
+            font-size: 13pt;
+            text-transform: uppercase;
+            color: #6f2b14;
+        }
+
+        p {
+            margin: 0 0 3mm 0;
+            font-size: 11pt;
+            line-height: 1.25;
+        }
+
+        .small {
+            font-size: 9.7pt;
+        }
+
+        .grid-2 {
+            position: relative;
+            z-index: 1;
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 8mm 0;
+            margin-left: -8mm;
+        }
+
+        .grid-3 {
+            position: relative;
+            z-index: 1;
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 5mm 0;
+            margin-left: -5mm;
+        }
+
+        .col {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .panel {
+            position: relative;
+            min-height: 62mm;
+            margin-bottom: 6mm;
+            padding: 5mm;
+            border: 3px double #7e3b18;
+            background: rgba(255, 248, 221, 0.88);
+            box-shadow: inset 0 0 0 1px rgba(185,135,67,0.35);
+        }
+
+        .panel.compact {
+            min-height: 43mm;
+        }
+
+        .panel.tall {
+            min-height: 127mm;
+        }
+
+        .symbol-row {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin: 2mm 0;
+        }
+
+        .symbol-card {
+            display: table-cell;
+            text-align: center;
+            vertical-align: top;
+            padding: 1mm 2mm;
+        }
+
+        .symbol-card strong {
+            display: block;
+            margin-top: 1mm;
+            font-size: 11.5pt;
+        }
+
+        .symbol-card span {
+            display: block;
+            font-size: 10pt;
+        }
+
+        .pedestal {
+            width: 22mm;
+            height: 6mm;
+            margin: 1mm auto 0 auto;
+            border-top: 2px solid #7e3b18;
+            border-bottom: 2px solid #7e3b18;
+            background: repeating-linear-gradient(0deg, #b98743 0 1px, #efd39b 1px 3px);
+        }
+
+        .icon {
+            width: 26mm;
+            height: 26mm;
+            margin: 0 auto;
+        }
+
+        .icon.wide {
+            width: 34mm;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .court {
+            position: relative;
+            height: 57mm;
+            margin: 3mm auto;
+            border: 4px solid #4a7b63;
+            background: #356f82;
+            overflow: hidden;
+        }
+
+        .court .half {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            border-right: 2px solid #fff4d2;
+        }
+
+        .court .right-half {
+            left: 50%;
+        }
+
+        .court .kitchen {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 36%;
+            width: 28%;
+            background: #c16c5f;
+            border-left: 2px solid #fff4d2;
+            border-right: 2px solid #fff4d2;
+            text-align: center;
+            padding-top: 17mm;
+            color: #111;
+            font-weight: bold;
+            font-size: 12pt;
+        }
+
+        .court .net {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            border-left: 4px dashed #1c231b;
+        }
+
+        .arrow {
+            position: absolute;
+            height: 0;
+            border-top: 3px solid #141414;
+        }
+
+        .arrow::after {
+            content: "";
+            position: absolute;
+            right: -2px;
+            top: -7px;
+            border-left: 10px solid #141414;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow.gold {
+            border-top-color: #d19a2e;
+        }
+
+        .arrow.gold::after {
+            border-left-color: #d19a2e;
+        }
+
+        .route {
+            position: absolute;
+            border: 3px dashed #7e3b18;
+            border-left: 0;
+            border-bottom: 0;
+            border-radius: 50%;
+            width: 34mm;
+            height: 24mm;
+        }
+
+        .player {
+            position: absolute;
+            width: 10mm;
+            height: 18mm;
+        }
+
+        .player::before {
+            content: "";
+            position: absolute;
+            left: 3mm;
+            top: 0;
+            width: 5mm;
+            height: 5mm;
+            border-radius: 50%;
+            background: #1a1a1a;
+        }
+
+        .player::after {
+            content: "";
+            position: absolute;
+            left: 2mm;
+            top: 5mm;
+            width: 7mm;
+            height: 10mm;
+            border-radius: 3mm 3mm 2mm 2mm;
+            background: #4b9b7a;
+            border: 1px solid #1b3024;
+        }
+
+        .player.red::after {
+            background: #b85d45;
+        }
+
+        .player.blue::after {
+            background: #4f7ea3;
+        }
+
+        .caption {
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12pt;
+            margin-top: 2mm;
+        }
+
+        .seal {
+            display: inline-block;
+            min-width: 16mm;
+            min-height: 12mm;
+            padding: 2mm;
+            border: 2px solid #a33120;
+            color: #a33120;
+            font-weight: bold;
+            font-size: 10pt;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .footer-quote {
+            position: relative;
+            z-index: 1;
+            margin-top: 2mm;
+            text-align: center;
+            font-size: 15pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-quote span {
+            display: block;
+            font-size: 10.5pt;
+            font-weight: normal;
+            text-transform: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 1.5mm 3mm;
+            margin: 1mm;
+            border: 1px solid #7e3b18;
+            background: #f6dfaa;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.8pt;
+        }
+
+        .matrix th {
+            background: #7e3b18;
+            color: #fff;
+            padding: 2mm;
+            text-transform: uppercase;
+        }
+
+        .matrix td {
+            border: 1px solid #b98743;
+            padding: 2mm;
+            background: rgba(255,255,255,0.55);
+            vertical-align: top;
+        }
+
+        .big-center {
+            text-align: center;
+            padding-top: 32mm;
+        }
+
+        .cover-title {
+            font-size: 34pt;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin-bottom: 7mm;
+        }
+
+        .cover-subtitle {
+            font-size: 16pt;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <section class="visual-page big-center">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Binh Thư Yếu Lược Pickleball</h1>
+        </div>
+        <div class="cover-title">Bộ Hai Quyển Đồ Họa</div>
+        <div class="cover-subtitle">Chiến thuật sâu, tư duy tướng lĩnh, họa đồ trực quan cho sân đấu hiện đại</div>
+        <p style="text-align:center; margin-top:18mm; font-size:15pt; font-weight:bold;">Tác giả: nthoach</p>
+        <p style="text-align:center; font-size:11pt;">Mỗi trang là một bản đồ chiến thuật: ít chữ, nhiều hình, dễ nhớ, dễ luyện.</p>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Quyển I: Đạo Làm Tướng &amp; Nền Tảng</h1>
+        </div>
+
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>1. Tư Duy Tướng Lĩnh</h2>
+                    <div style="display:table;width:100%;table-layout:fixed;">
+                        <div style="display:table-cell;width:36%;vertical-align:middle;text-align:center;">
+                            <svg viewBox="0 0 160 190" style="width:38mm;height:48mm;">
+                                <path d="M42 158 L58 80 L102 80 L122 158 Z" fill="#8d3427" stroke="#2b1f15" stroke-width="3"/>
+                                <path d="M52 82 C62 45 95 45 106 82 Z" fill="#c8953e" stroke="#2b1f15" stroke-width="3"/>
+                                <circle cx="80" cy="48" r="20" fill="#d9a26a" stroke="#2b1f15" stroke-width="3"/>
+                                <path d="M54 48 C65 20 96 20 108 48" fill="#5d3f24" stroke="#2b1f15" stroke-width="3"/>
+                                <path d="M64 72 L96 72 L104 106 L56 106 Z" fill="#516f52" stroke="#2b1f15" stroke-width="3"/>
+                                <path d="M104 88 L135 70 L146 83 L112 111 Z" fill="#d9a26a" stroke="#2b1f15" stroke-width="3"/>
+                                <rect x="123" y="42" width="24" height="48" rx="8" fill="#7bb18d" stroke="#2b1f15" stroke-width="3"/>
+                                <path d="M24 154 C36 132 47 114 58 93" fill="none" stroke="#2b1f15" stroke-width="4"/>
+                                <path d="M55 122 H105" stroke="#f1d28d" stroke-width="5"/>
+                            </svg>
+                        </div>
+                        <div style="display:table-cell;width:64%;vertical-align:middle;">
+                            <div class="symbol-row">
+                                <div class="symbol-card">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 100 100">
+                                            <ellipse cx="50" cy="58" rx="34" ry="22" fill="#78915d" stroke="#222" stroke-width="4"/>
+                                            <circle cx="78" cy="54" r="11" fill="#78915d" stroke="#222" stroke-width="4"/>
+                                            <path d="M30 41 L42 18 L56 41" fill="#78915d" stroke="#222" stroke-width="4"/>
+                                            <path d="M27 76 L16 86 M42 79 L34 92 M61 79 L68 92" stroke="#222" stroke-width="4"/>
+                                        </svg>
+                                    </div>
+                                    <strong>Kiên nhẫn</strong><span>(Patience)</span><div class="pedestal"></div>
+                                </div>
+                                <div class="symbol-card">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 100 100">
+                                            <path d="M33 90 C40 65 37 35 45 10" stroke="#2d6b33" stroke-width="7" fill="none"/>
+                                            <path d="M58 90 C51 62 57 36 55 9" stroke="#2d6b33" stroke-width="7" fill="none"/>
+                                            <path d="M27 42 C9 35 15 25 36 31 M62 48 C86 38 84 25 60 35 M42 62 C20 70 18 83 48 72" stroke="#2d6b33" stroke-width="4" fill="none"/>
+                                        </svg>
+                                    </div>
+                                    <strong>Bình tĩnh</strong><span>(Calmness)</span><div class="pedestal"></div>
+                                </div>
+                                <div class="symbol-card">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 100 100">
+                                            <path d="M10 50 C30 20 70 20 90 50 C70 80 30 80 10 50 Z" fill="#e7d7b6" stroke="#222" stroke-width="4"/>
+                                            <circle cx="50" cy="50" r="18" fill="#6fb0c6" stroke="#222" stroke-width="4"/>
+                                            <circle cx="50" cy="50" r="7" fill="#111"/>
+                                        </svg>
+                                    </div>
+                                    <strong>Sáng suốt</strong><span>(Intelligence)</span><div class="pedestal"></div>
+                                </div>
+                            </div>
+                            <p><span class="badge">Dĩ đoản chế trường</span> Soft game, chờ thời cơ.</p>
+                            <p><span class="badge">Dĩ nhu khắc cương</span> Hấp thu lực, điều khiển nhịp.</p>
+                            <p><span class="badge">Đọc trận</span> Tìm điểm yếu và thói quen đối thủ.</p>
+                        </div>
+                    </div>
+                    <p class="caption">Kỷ luật (Discipline): paddle trước ngực - chân thấp - tâm không loạn</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="panel tall">
+                    <h2>2. Trận Đồ Cơ Bản</h2>
+                    <div class="court">
+                        <div class="half"></div>
+                        <div class="half right-half"></div>
+                        <div class="kitchen">Non-Volley<br>Zone (NVZ)</div>
+                        <div class="net"></div>
+                        <div class="arrow" style="left:9%; top:36%; width:30%; transform:rotate(180deg);"></div>
+                        <div class="arrow gold" style="right:10%; top:31%; width:35%;"></div>
+                        <div class="arrow gold" style="right:15%; bottom:22%; width:34%;"></div>
+                        <div class="route" style="left:45%; top:28%; transform:rotate(35deg);"></div>
+                    </div>
+                    <p class="caption">Vùng Kitchen: Thành Trì Chết</p>
+                    <div class="grid-2" style="border-spacing:4mm 0;margin-left:-4mm;">
+                        <div class="col">
+                            <h3>Tầm kiểm soát NVZ</h3>
+                            <p>Giữ sát vạch Kitchen để cắt góc và ép bóng thấp.</p>
+                        </div>
+                        <div class="col">
+                            <h3>Bước Tách</h3>
+                            <p>Split step đúng lúc đối thủ chạm bóng để không bị trôi thân.</p>
+                        </div>
+                    </div>
+                    <div style="position:absolute;right:7mm;bottom:9mm;">
+                        <svg viewBox="0 0 120 70" style="width:33mm;height:22mm;">
+                            <path d="M12 48 C26 15 67 15 98 42" fill="none" stroke="#222" stroke-width="5"/>
+                            <path d="M84 36 L108 43 L90 58" fill="#dca23a" stroke="#222" stroke-width="4"/>
+                            <path d="M28 44 L18 62 M45 41 L38 63 M64 40 L62 64" stroke="#222" stroke-width="5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-quote">Binh vô thường thế, thủy vô thường hình <span>Adapt to opponent</span></div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Quyển I: Thân Pháp &amp; Luật Trận</h1>
+        </div>
+        <div class="grid-3">
+            <div class="col">
+                <div class="panel">
+                    <h2>1. Paddle Ready</h2>
+                    <div class="symbol-row">
+                        <div class="symbol-card"><div class="icon"><svg viewBox="0 0 100 100"><rect x="35" y="15" width="30" height="52" rx="10" fill="#77a98a" stroke="#222" stroke-width="4"/><path d="M50 67 V92" stroke="#222" stroke-width="7"/></svg></div><strong>Trước ngực</strong><span>Không thả vợt</span></div>
+                    </div>
+                    <p>Vợt luôn ở trước thân, mũi vợt hơi cao, khuỷu tay gọn. Đây là thế thủ căn bản trước volley và counter.</p>
+                </div>
+                <div class="panel compact">
+                    <h2>2. Hạ Trọng Tâm</h2>
+                    <p><span class="badge">Gối chùng</span><span class="badge">Thân yên</span><span class="badge">Mắt nhìn bóng</span></p>
+                    <p>Thấp người để bóng không đánh vào chân và để reset dễ hơn.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel tall">
+                    <h2>3. Luật Hai Nảy</h2>
+                    <div class="court" style="height:68mm;">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player blue" style="left:12%;bottom:8mm;"></div>
+                        <div class="player red" style="right:12%;top:8mm;"></div>
+                        <div class="route" style="left:22%;top:18%;width:50mm;height:35mm;transform:rotate(15deg);"></div>
+                        <div class="arrow gold" style="left:28%;top:48%;width:42%;"></div>
+                    </div>
+                    <p class="caption">Serve nảy - Return nảy - Sau đó mới volley</p>
+                    <p>Đội trả bóng thường lên lưới trước. Đội giao cần cú thứ ba tốt để mở đường tiến quân.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel">
+                    <h2>4. Ba Vùng Sân</h2>
+                    <p><span class="badge">Baseline</span> Khởi trận, giao/trả sâu.</p>
+                    <p><span class="badge">Transition</span> Vùng hiểm, cần reset.</p>
+                    <p><span class="badge">Kitchen Line</span> Thành trì tấn công.</p>
+                </div>
+                <div class="panel compact">
+                    <h2>Khẩu quyết</h2>
+                    <p style="font-size:14pt;font-weight:bold;text-align:center;">Chạy - Dừng - Split Step - Đánh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Quyển I: Soft Game &amp; Cửa Vào Lưới</h1>
+        </div>
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>1. Dink - Bộ Binh Giữ Đất</h2>
+                    <div class="court">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player blue" style="left:22%;top:16mm;"></div>
+                        <div class="player red" style="right:22%;bottom:14mm;"></div>
+                        <div class="route" style="left:33%;top:16mm;width:45mm;height:32mm;transform:rotate(18deg);"></div>
+                    </div>
+                    <div class="symbol-row">
+                        <div class="symbol-card"><strong>Thấp</strong><span>Không nổi bóng</span><div class="pedestal"></div></div>
+                        <div class="symbol-card"><strong>Chéo</strong><span>Đường dài hơn</span><div class="pedestal"></div></div>
+                        <div class="symbol-card"><strong>Kiên trì</strong><span>Chờ bóng cao</span><div class="pedestal"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel">
+                    <h2>2. Reset - Triệt Tiêu Lực</h2>
+                    <p><span class="badge">Hấp thu</span><span class="badge">Mặt vợt mở nhẹ</span><span class="badge">Rơi vào Kitchen</span></p>
+                    <p>Đối thủ đánh mạnh, ta không đỡ bằng sức. Ta làm bóng chết lại trong Kitchen.</p>
+                </div>
+                <div class="panel">
+                    <h2>3. Third Shot Drop</h2>
+                    <div class="court" style="height:43mm;">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player blue" style="left:10%;bottom:5mm;"></div>
+                        <div class="player red" style="right:16%;top:7mm;"></div>
+                        <div class="route" style="left:21%;top:6mm;width:55mm;height:30mm;transform:rotate(10deg);"></div>
+                    </div>
+                    <p class="caption">Mở cánh cửa vào lưới</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-quote">Nhu không phải yếu <span>Nhu là quyền điều khiển nhịp trận</span></div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Quyển I: Rèn Quân Nền Tảng</h1>
+        </div>
+        <div class="grid-3">
+            <div class="col"><div class="panel tall"><h2>Tuần 1-2</h2><h3>Thân pháp + Dink</h3><p><span class="badge">Split Step</span><span class="badge">Paddle Up</span></p><p><span class="badge">Dink chéo</span><span class="badge">Dink thấp</span></p><p class="caption">Mục tiêu: 20 bóng mềm liên tục</p></div></div>
+            <div class="col"><div class="panel tall"><h2>Tuần 3-4</h2><h3>Drop + Reset</h3><p><span class="badge">Drop 3 điểm</span><span class="badge">Tiến từng bước</span></p><p><span class="badge">Reset chân</span><span class="badge">Reset body</span></p><p class="caption">Mục tiêu: sống sót ở transition</p></div></div>
+            <div class="col"><div class="panel tall"><h2>Tuần 5-6</h2><h3>Serve + Return</h3><p><span class="badge">Giao sâu</span><span class="badge">Trả sâu</span></p><p><span class="badge">Lên Kitchen</span><span class="badge">Giữ middle</span></p><p class="caption">Mục tiêu: chiếm vạch trước</p></div></div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll">
+            <h1>Quyển II: Phép Dùng Đòn &amp; Điều Quân</h1>
+        </div>
+
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>1. Chiến Thuật Pháo Binh vs Chiến Thuật Bộ Binh</h2>
+                    <div class="grid-3" style="border-spacing:3mm 0;margin-left:-3mm;">
+                        <div class="col">
+                            <h3>Dink Shot</h3>
+                            <div class="icon wide"><svg viewBox="0 0 100 70"><path d="M4 35 C22 10 40 60 58 35 S82 10 96 35" fill="none" stroke="#2b79a3" stroke-width="8"/></svg></div>
+                            <p class="small">Nhu đạo kiểm soát</p>
+                        </div>
+                        <div class="col">
+                            <h3>3rd Shot Drop</h3>
+                            <div class="icon"><svg viewBox="0 0 100 100"><path d="M80 8 C46 14 23 38 16 82 L48 72 C71 57 82 34 80 8 Z" fill="#cf7659" stroke="#222" stroke-width="4"/><path d="M19 80 L63 36" stroke="#222" stroke-width="3"/></svg></div>
+                            <p class="small">Mở cánh cửa vào lưới</p>
+                        </div>
+                        <div class="col">
+                            <h3>Phát sâu &amp; Trả sâu</h3>
+                            <div class="icon"><svg viewBox="0 0 100 100"><path d="M10 30 H82" stroke="#174a6b" stroke-width="8"/><path d="M68 16 L88 30 L68 44" fill="#174a6b"/><path d="M10 65 H82" stroke="#6b7a3b" stroke-width="8"/><path d="M68 51 L88 65 L68 79" fill="#6b7a3b"/></svg></div>
+                            <p class="small">Chiếm thế chủ động</p>
+                        </div>
+                    </div>
+                    <div class="court" style="height:54mm;">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player blue" style="left:12%;bottom:6mm;"></div><div class="player red" style="right:12%;top:8mm;"></div>
+                        <div class="route" style="left:22%;top:10mm;width:50mm;height:30mm;"></div>
+                        <div class="arrow gold" style="right:8%;top:20%;width:32%;"></div>
+                        <div class="arrow" style="right:8%;bottom:22%;width:32%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel tall">
+                    <h2>2. Chiến Thuật Điều Quân</h2>
+                    <div class="grid-2" style="border-spacing:5mm 0;margin-left:-5mm;">
+                        <div class="col">
+                            <h3>Đôi: Phối hợp Hợp Quân</h3>
+                            <div style="position:relative;height:52mm;">
+                                <div class="player blue" style="left:9%;top:13mm;"></div>
+                                <div class="player red" style="right:13%;top:13mm;"></div>
+                                <div class="arrow gold" style="left:24%;top:18mm;width:38%;"></div>
+                                <div class="arrow" style="left:24%;top:34mm;width:38%;transform:rotate(180deg);"></div>
+                                <span class="badge" style="position:absolute;left:38%;top:3mm;">1</span>
+                                <span class="badge" style="position:absolute;left:52%;bottom:4mm;">2</span>
+                            </div>
+                            <p class="caption">Giao tiếp &amp; Bọc lót</p>
+                        </div>
+                        <div class="col">
+                            <h3>Đơn: Kiểm soát toàn sân</h3>
+                            <div class="court" style="height:52mm;">
+                                <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                                <div class="player red" style="left:44%;bottom:8mm;"></div>
+                                <div class="arrow gold" style="left:9%;top:25%;width:72%;"></div>
+                                <div class="arrow" style="left:9%;bottom:25%;width:72%;transform:rotate(180deg);"></div>
+                            </div>
+                            <p class="caption">Đánh vào sơ hở</p>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin-top:4mm;"><span class="seal">Binh<br>Pháp</span> <span class="seal">Tấn<br>Công</span> <span class="seal">Điều<br>Quân</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-quote">Binh vô thường thế, thủy vô thường hình <span>Adapt to opponent</span></div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Quyển II: Tấn Công &amp; Phản Công</h1></div>
+        <div class="grid-3">
+            <div class="col"><div class="panel tall"><h2>1. Speed-up</h2><p><span class="badge">Chỉ khi bóng cao</span></p><p>Nhắm vai cầm vợt, hông hoặc chicken wing. Không speed-up bóng thấp.</p><div class="icon wide"><svg viewBox="0 0 120 80"><path d="M10 62 L110 18" stroke="#7e3b18" stroke-width="8"/><path d="M92 12 L112 18 L98 36" fill="#7e3b18"/></svg></div><p class="caption">Nhanh nhưng phải đúng thời cơ</p></div></div>
+            <div class="col"><div class="panel tall"><h2>2. Counter</h2><p><span class="badge">Không vung dài</span><span class="badge">Khóa mặt vợt</span></p><p>Counter thắng bằng vợt ngắn, thân vững và điểm chạm trước người.</p><div class="symbol-row"><div class="symbol-card"><strong>Block</strong><span>Giảm lực</span></div><div class="symbol-card"><strong>Punch</strong><span>Đẩy ngắn</span></div></div></div></div>
+            <div class="col"><div class="panel tall"><h2>3. Overhead</h2><p><span class="badge">Đánh xuống chân</span><span class="badge">Không cần 100% lực</span></p><p>Overhead tốt là cú kết thúc có hướng, không phải cú phô diễn sức mạnh.</p><div class="court" style="height:50mm;"><div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div><div class="arrow gold" style="left:18%;top:18%;width:66%;transform:rotate(18deg);"></div></div></div></div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Quyển II: Đội Hình Đánh Đôi</h1></div>
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>1. Shadowing</h2>
+                    <div class="court" style="height:75mm;">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player blue" style="left:18%;top:12mm;"></div><div class="player blue" style="left:34%;top:12mm;"></div>
+                        <div class="player red" style="right:18%;bottom:12mm;"></div><div class="player red" style="right:34%;bottom:12mm;"></div>
+                        <div class="arrow gold" style="left:11%;top:35%;width:28%;"></div>
+                        <div class="arrow gold" style="right:11%;bottom:35%;width:28%;transform:rotate(180deg);"></div>
+                    </div>
+                    <p class="caption">Hai người di chuyển như một khối</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel">
+                    <h2>2. Middle Rule</h2>
+                    <p><span class="badge">Forehand ưu tiên</span><span class="badge">Gọi bóng sớm</span></p>
+                    <p>Bóng giữa sân phải có chủ. Do dự là cửa mở cho đối thủ.</p>
+                </div>
+                <div class="panel">
+                    <h2>3. Stacking &amp; Poach</h2>
+                    <p><span class="badge">Giữ tay thuận ở giữa</span><span class="badge">Cắt bóng có tín hiệu</span></p>
+                    <p>Điều quân tốt giúp đội có vũ khí mạnh ở đúng vị trí.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Quyển II: Đánh Đơn &amp; Đọc Trận</h1></div>
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>1. Chiến thuật Độc Binh</h2>
+                    <div class="court" style="height:78mm;">
+                        <div class="half"></div><div class="half right-half"></div><div class="kitchen"></div><div class="net"></div>
+                        <div class="player red" style="left:46%;bottom:10mm;"></div>
+                        <div class="arrow gold" style="left:9%;top:18%;width:78%;"></div>
+                        <div class="arrow" style="left:9%;top:48%;width:78%;transform:rotate(180deg);"></div>
+                        <div class="arrow gold" style="left:15%;bottom:16%;width:66%;"></div>
+                    </div>
+                    <p class="caption">Đánh sâu hai góc - kéo lệch - đánh vào sơ hở</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel compact"><h2>2. Trinh sát 5 điểm đầu</h2><p><span class="badge">Backhand?</span><span class="badge">Chân chậm?</span><span class="badge">Hay speed-up?</span></p></div>
+                <div class="panel compact"><h2>3. Bốn tín hiệu tấn công</h2><p>Bóng cao, đối thủ mất thăng bằng, khoảng giữa mở, mặt vợt đối thủ bị kẹt.</p></div>
+                <div class="panel compact"><h2>4. Đổi nhịp</h2><p>Đối thủ thích nhanh thì reset. Đối thủ thích mềm thì speed-up đúng bóng cao.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Quyển II: Tâm Lý &amp; Kế Hoạch Thi Đấu</h1></div>
+        <div class="grid-3">
+            <div class="col"><div class="panel tall"><h2>1. Sau lỗi</h2><div class="symbol-card"><div class="icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="#f3d799" stroke="#222" stroke-width="4"/><path d="M33 54 C45 70 62 70 72 50" fill="none" stroke="#222" stroke-width="5"/></svg></div></div><p class="caption">Thở - nhận - bỏ - bóng kế tiếp</p></div></div>
+            <div class="col"><div class="panel tall"><h2>2. Khi dẫn điểm</h2><p><span class="badge">Không vội kết thúc</span></p><p>Giữ nguyên chiến thuật thắng điểm: giao sâu, trả sâu, đứng Kitchen, tấn công bóng cao.</p><h2>3. Khi bị dẫn</h2><p><span class="badge">Giảm lỗi trước</span></p><p>Không đánh liều để gỡ nhanh. Quay về bóng sâu và reset.</p></div></div>
+            <div class="col"><div class="panel tall"><h2>4. Kế hoạch 3 bước</h2><p><span class="badge">Trinh sát</span> 5 điểm đầu</p><p><span class="badge">Khóa điểm yếu</span> backhand/chân/chicken wing</p><p><span class="badge">Đổi nhịp</span> khi thua cùng kiểu 3 lần</p><p class="caption">Người giữ nhịp thở giữ được trận</p></div></div>
+        </div>
+    </section>
+
+    <section class="visual-page">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Ma Trận Sai Lầm &amp; Checklist</h1></div>
+        <div class="grid-2">
+            <div class="col">
+                <div class="panel tall">
+                    <h2>8 Điều Tránh</h2>
+                    <table class="matrix">
+                        <tr><th>Sai lầm</th><th>Khắc phục</th></tr>
+                        <tr><td>Giao nông</td><td>Nhắm 1/3 cuối sân</td></tr>
+                        <tr><td>Đứng transition</td><td>Reset rồi tiến/lùi</td></tr>
+                        <tr><td>Speed-up bóng thấp</td><td>Chỉ đánh khi cao hơn lưới</td></tr>
+                        <tr><td>Không gọi bóng giữa</td><td>Forehand middle + khẩu lệnh</td></tr>
+                        <tr><td>Trách đồng đội</td><td>Nói chỉ dẫn ngắn</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="col">
+                <div class="panel">
+                    <h2>Checklist Trước Trận</h2>
+                    <p><span class="badge">Khởi động</span><span class="badge">Serve sâu</span><span class="badge">Return sâu</span></p>
+                    <p><span class="badge">Dink</span><span class="badge">Reset</span><span class="badge">Quy tắc middle</span></p>
+                </div>
+                <div class="panel">
+                    <h2>Checklist Trong Trận</h2>
+                    <p><span class="badge">Thua 3 điểm cùng kiểu?</span> Đổi nhịp.</p>
+                    <p><span class="badge">Bị đánh vào chân?</span> Reset thấp.</p>
+                    <p><span class="badge">Đối thủ áp sát?</span> Lob sâu hoặc kéo rộng.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-quote">Thắng bằng hệ thống <span>Không thắng bằng cảm hứng nhất thời</span></div>
+    </section>
+
+    <section class="visual-page big-center">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="title-scroll"><h1>Kết Ấn Binh Thư</h1></div>
+        <p style="font-size:18pt;text-align:center;font-weight:bold;">Dĩ nhu khắc cương - Dĩ trí thắng lực</p>
+        <p style="font-size:13pt;text-align:center;width:70%;margin:8mm auto;">Mỗi trang là một họa đồ để nhớ nhanh, tập đúng và mang vào trận. Khi tâm vững, chân chắc, vợt mềm và mắt sáng, người chơi không còn chạy theo bóng; người chơi bắt đầu điều khiển trận địa.</p>
+        <div style="text-align:center;margin-top:10mm;"><span class="seal">nthoach</span> <span class="seal">Pickleball</span> <span class="seal">2026</span></div>
+    </section>
+</body>
+</html>

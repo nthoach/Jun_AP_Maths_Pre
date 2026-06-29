@@ -1,0 +1,553 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10.5pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{vietnamese}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{DejaVu Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Day 06 - Scientific Notation (Ký hiệu khoa học)},
+  pdflang={vi-VN},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Day 06 - Scientific Notation (Ký hiệu khoa học)}
+\author{}
+\date{2026-06-29}
+
+\begin{document}
+\maketitle
+
+\hypertarget{day-06---scientific-notation-kuxfd-hiux1ec7u-khoa-hux1ecdc}{%
+\section{Day 06 - Scientific Notation (Ký hiệu khoa
+học)}\label{day-06---scientific-notation-kuxfd-hiux1ec7u-khoa-hux1ecdc}}
+
+\textbf{Time (Thời lượng):} 60-75 minutes\\
+\textbf{Mode (Cách học):} self-study (tự học), guided lesson (bài có
+người hướng dẫn), or tutoring note (ghi chú gia sư)
+
+\hypertarget{learning-targets-mux1ee5c-tiuxeau-hux1ecdc-tux1eadp}{%
+\subsection{Learning Targets (Mục tiêu học
+tập)}\label{learning-targets-mux1ee5c-tiuxeau-hux1ecdc-tux1eadp}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Nhận ra và dùng đúng \textbf{Scientific notation (ký hiệu khoa học)}
+  trong một bài toán có ngữ cảnh.
+\item
+  Giải thích bằng lời sự khác nhau hoặc mối liên hệ giữa \textbf{Power
+  of ten (lũy thừa của 10)} và \textbf{Magnitude (bậc lớn)}.
+\item
+  Trình bày lời giải có đơn vị, có kiểm tra hợp lý, và có ít nhất một
+  câu song ngữ.
+\item
+  Làm một bài mở rộng kiểu advanced/AP bridge: không chỉ tính, mà còn
+  giải thích vì sao mô hình phù hợp.
+\end{enumerate}
+
+\hypertarget{key-concepts-khuxe1i-niux1ec7m-trux1ecdng-tuxe2m-song-ngux1eef}{%
+\subsection{Key Concepts (Khái niệm trọng tâm song
+ngữ)}\label{key-concepts-khuxe1i-niux1ec7m-trux1ecdng-tuxe2m-song-ngux1eef}}
+
+\begin{itemize}
+\tightlist
+\item
+  Scientific notation (ký hiệu khoa học)
+\item
+  Power of ten (lũy thừa của 10)
+\item
+  Magnitude (bậc lớn)
+\item
+  Scale (thang đo)
+\item
+  Significant digit (chữ số có nghĩa)
+\end{itemize}
+
+\hypertarget{vocabulary-table-bux1ea3ng-thuux1eadt-ngux1eef-song-ngux1eef}{%
+\subsection{Vocabulary Table (Bảng thuật ngữ song
+ngữ)}\label{vocabulary-table-bux1ea3ng-thuux1eadt-ngux1eef-song-ngux1eef}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+English concept (khái niệm gốc)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vietnamese meaning (nghĩa tiếng Việt)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How to use it today (dùng trong bài hôm nay)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Scientific notation & ký hiệu khoa học & Dùng để đọc đề, đặt câu hỏi,
+giải thích lời giải và kiểm tra đáp án. \\
+Power of ten & lũy thừa của 10 & Dùng để đọc đề, đặt câu hỏi, giải thích
+lời giải và kiểm tra đáp án. \\
+Magnitude & bậc lớn & Dùng để đọc đề, đặt câu hỏi, giải thích lời giải
+và kiểm tra đáp án. \\
+Scale & thang đo & Dùng để đọc đề, đặt câu hỏi, giải thích lời giải và
+kiểm tra đáp án. \\
+Significant digit & chữ số có nghĩa & Dùng để đọc đề, đặt câu hỏi, giải
+thích lời giải và kiểm tra đáp án. \\
+\end{longtable}
+
+\hypertarget{warm-up-khux1edfi-ux111ux1ed9ng-5-phuxfat}{%
+\subsection{Warm-up (Khởi động 5
+phút)}\label{warm-up-khux1edfi-ux111ux1ed9ng-5-phuxfat}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Viết lại bằng lời của em: \textbf{Scientific notation (ký hiệu khoa
+  học)} nghĩa là gì?
+\item
+  Tìm trong đời sống một ví dụ có dùng \textbf{Power of ten (lũy thừa
+  của 10)}.
+\item
+  Dự đoán: hôm nay khi giải bài, em cần chú ý dấu, đơn vị, hình vẽ, hay
+  giả định?
+\item
+  Khoanh một từ tiếng Anh khó đọc nhất trong Key Concepts và đọc to 3
+  lần.
+\end{enumerate}
+
+\hypertarget{why-it-matters-vuxec-sao-buxe0i-nuxe0y-ux111uxe1ng-hux1ecdc}{%
+\subsection{Why It Matters (Vì sao bài này đáng
+học)}\label{why-it-matters-vuxec-sao-buxe0i-nuxe0y-ux111uxe1ng-hux1ecdc}}
+
+Từ kích thước virus đến khoảng cách giữa các sao, khoa học cần so sánh
+các số chênh nhau hàng triệu hoặc hàng tỷ lần.
+
+Hãy đọc các thuật ngữ tiếng Anh trước, rồi nói lại bằng tiếng Việt. Mục
+tiêu không phải chỉ dịch từ, mà là hiểu ý tưởng: \textbf{English term
+(thuật ngữ tiếng Anh)} là tên dùng trong sách Mỹ, còn phần trong ngoặc
+là cách em tự giải thích bằng tiếng Việt.
+
+\hypertarget{deep-explanation-giux1ea3i-thuxedch-nux1ec1n-tux1ea3ng-ux111ux1ec3-ux111ux1ecdc-hiux1ec3u}{%
+\subsection{Deep Explanation (Giải thích nền tảng để đọc
+hiểu)}\label{deep-explanation-giux1ea3i-thuxedch-nux1ec1n-tux1ea3ng-ux111ux1ec3-ux111ux1ecdc-hiux1ec3u}}
+
+Bài hôm nay nên được đọc theo ba lớp.
+
+\textbf{Layer 1 - Language (ngôn ngữ).} Trước khi tính, hãy chắc chắn em
+biết các từ khóa như \textbf{Scientific notation (ký hiệu khoa học)} và
+\textbf{Power of ten (lũy thừa của 10)} đang chỉ đại lượng nào. Trong
+sách Mỹ, nhiều câu hỏi không khó vì phép tính, mà khó vì cách đọc đề.
+Khi thấy một thuật ngữ tiếng Anh, em hãy tự hỏi: ``Nó là số, hình, quan
+hệ, phép biến đổi, hay dữ liệu?''
+
+\textbf{Layer 2 - Structure (cấu trúc).} Number sense (cảm giác về số)
+là nền của mọi bài nâng cao. Khi em biết số đang nằm ở đâu, lớn nhỏ ra
+sao, và đơn vị của nó là gì, em ít bị phụ thuộc vào mẹo. Cấu trúc là
+phần không đổi khi số trong đề thay đổi. Nếu em đổi số mà cách giải vẫn
+giống nhau, em đã tìm thấy cấu trúc.
+
+\textbf{Layer 3 - Meaning (ý nghĩa).} Từ kích thước virus đến khoảng
+cách giữa các sao, khoa học cần so sánh các số chênh nhau hàng triệu
+hoặc hàng tỷ lần. Sau khi có đáp án, luôn viết một câu diễn giải: kết
+quả này nói gì trong tình huống thật? Một đáp án không có đơn vị hoặc
+không có ý nghĩa giống như một địa chỉ thiếu tên đường.
+
+\textbf{Common pitfall (lỗi dễ gặp).} Lỗi thường gặp là tính đúng ký
+hiệu nhưng quên ý nghĩa: số âm có hướng, phân số là phép chia, phần trăm
+luôn cần biết `so với cái gì'. Cách sửa là dừng 10 giây trước khi tính:
+ghi đại lượng, đơn vị, và điều kiện áp dụng.
+
+\textbf{AP bridge (cầu nối AP).} Trong AP Calculus và AP Statistics sau
+này, kiểm tra độ lớn, dấu, đơn vị và sai số là thói quen quan trọng
+trước khi tin vào kết quả. Với học sinh lớp 7-8, chưa cần làm bài AP
+thật, nhưng nên tập thói quen: define (định nghĩa biến), compute (tính),
+interpret (diễn giải), justify (biện minh).
+
+\hypertarget{historical-story-cuxe2u-chuyux1ec7n-lux1ecbch-sux1eed}{%
+\subsection{Historical Story (Câu chuyện lịch
+sử)}\label{historical-story-cuxe2u-chuyux1ec7n-lux1ecbch-sux1eed}}
+
+\textbf{Role model (Tấm gương hôm nay): Archimedes và Sand Reckoner.}
+Archimedes từng viết Sand Reckoner để ước lượng số hạt cát có thể lấp
+đầy vũ trụ theo quan niệm thời đó. Ông cần một hệ thống gọi tên số rất
+lớn. Ký hiệu khoa học ngày nay làm việc đó cực gọn.
+
+\textbf{Math outside the textbook (Toán ngoài sách giáo khoa).} Mỗi ý
+tưởng toán học trong bài hôm nay từng xuất hiện vì con người cần đo,
+đếm, dự đoán, xây dựng, giao dịch, chơi trò chơi, quan sát bầu trời hoặc
+giải thích tự nhiên. Khi học, hãy hỏi: ``Ai đã cần ý tưởng này trước
+mình?''
+
+Câu chuyện về \textbf{Archimedes và Sand Reckoner} đáng chú ý không chỉ
+vì có một tên tuổi trong lịch sử, mà vì nó cho thấy toán học được tạo ra
+bởi nhu cầu thật. Người xưa cần đo đất, chia lương thực, quan sát bầu
+trời, xây công trình, kiểm tra thương mại, hoặc tìm quy luật trong tự
+nhiên. Từ đó, một ý tưởng dần trở thành ký hiệu, công thức, rồi bài học
+trong trường.
+
+Khi đọc lịch sử toán, em không cần nhớ ngày tháng như môn sử. Điều quan
+trọng là nhớ ``vấn đề con người đang cố giải''. Với bài
+\textbf{Scientific Notation}, hãy giữ câu hỏi này trong đầu: nếu không
+có khái niệm này, người xưa sẽ gặp rắc rối gì khi đo, đếm, xây dựng, mua
+bán, hoặc dự đoán?
+
+\textbf{Reading questions (câu hỏi đọc hiểu).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Nhân vật hoặc nền văn minh hôm nay gặp loại vấn đề thực tế nào?
+\item
+  Ý tưởng toán học nào trong Key Concepts giúp giải quyết vấn đề đó?
+\item
+  Em thấy điểm nào giống với một tình huống hiện đại: điện thoại, game,
+  thể thao, tiền bạc, bản đồ, khoa học, hay dữ liệu?
+\end{enumerate}
+
+\hypertarget{quick-visual-ux111ux1ed3-hux1ecda-nhanh}{%
+\subsection{Quick Visual (Đồ họa
+nhanh)}\label{quick-visual-ux111ux1ed3-hux1ecda-nhanh}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{6.02 x 10\^{}23 is huge}
+\NormalTok{3.0 x 10\^{}{-}6 is tiny}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{tiny-math-joke-chuyux1ec7n-cux1b0ux1eddi-30-giuxe2y}{%
+\subsection{Tiny Math Joke (Chuyện cười 30
+giây)}\label{tiny-math-joke-chuyux1ec7n-cux1b0ux1eddi-30-giuxe2y}}
+
+Nếu số quá dài, ký hiệu khoa học cho nó một chiếc vali kéo.
+
+\hypertarget{core-lesson-buxe0i-hux1ecdc-chuxednh}{%
+\subsection{Core Lesson (Bài học
+chính)}\label{core-lesson-buxe0i-hux1ecdc-chuxednh}}
+
+\textbf{Mục tiêu.} Viết số rất lớn/rất nhỏ dưới dạng \(a\times10^n\).
+
+\textbf{Lý thuyết.} Ký hiệu khoa học có dạng \(1\leq |a|<10\) và \(n\)
+là số nguyên. Số mũ dương dùng cho số lớn; số mũ âm dùng cho số nhỏ.
+
+\textbf{Ví dụ.} \(0.00042=4.2\times10^{-4}\). Dấu mũ \(-4\) nói rằng dấu
+thập phân đã đi 4 bước sang phải để thành 4.2.
+
+\textbf{Ứng dụng và lịch sử.} Thiên văn học và vật lý cần so sánh khoảng
+cách hành tinh, kích thước nguyên tử và tốc độ ánh sáng. Ký hiệu khoa
+học là ngôn ngữ gọn cho các thang đo khổng lồ.
+
+\textbf{Luyện kỹ năng.} 1) Viết \(5,700,000\). 2) Viết \(0.0000031\). 3)
+Tính \((3\times10^5)(2\times10^{-2})\).
+
+\textbf{Tư duy nâng cao.} Một virus dài \(9\times10^{-8}\) m. 100 triệu
+virus nối nhau dài bao nhiêu mét?
+
+\textbf{Cầu nối AP.} Modeling luôn bắt đầu từ scale. Nếu không hiểu bậc
+lớn, rất dễ diễn giải sai mô hình.
+
+\textbf{Đáp án nhanh.} 1) \(5.7\times10^6\). 2) \(3.1\times10^{-6}\). 3)
+\(6\times10^3\). Tư duy: \(9\) m.
+
+\hypertarget{guided-example-extension-vuxed-dux1ee5-hux1b0ux1edbng-dux1eabn-mux1edf-rux1ed9ng}{%
+\subsection{Guided Example Extension (Ví dụ hướng dẫn mở
+rộng)}\label{guided-example-extension-vuxed-dux1ee5-hux1b0ux1edbng-dux1eabn-mux1edf-rux1ed9ng}}
+
+\textbf{Problem (bài toán).} Tính: (4 x 10\^{}7)(2.5 x 10\^{}-3). Viết ở
+ký hiệu khoa học.
+
+\textbf{Plan (kế hoạch).} Đọc đề hai lần. Lần 1 tìm đại lượng và đơn vị.
+Lần 2 chọn công cụ toán học trong Key Concepts. Nếu bài có hình, vẽ hình
+trước khi tính. Nếu bài có dữ liệu, tạo bảng nhỏ trước khi kết luận.
+
+\textbf{Solution check (kiểm tra).} Kết quả cần khớp với ngữ cảnh: 1.0 x
+10\^{}5. Nếu đáp án có đơn vị, hãy viết đơn vị; nếu đáp án là lựa chọn
+hoặc mô hình, hãy viết điều kiện áp dụng.
+
+\hypertarget{application-lab-phuxf2ng-thuxed-nghiux1ec7m-ux1ee9ng-dux1ee5ng}{%
+\subsection{Application Lab (Phòng thí nghiệm ứng
+dụng)}\label{application-lab-phuxf2ng-thuxed-nghiux1ec7m-ux1ee9ng-dux1ee5ng}}
+
+Chọn một tình huống nhỏ trong đời sống liên quan đến bài hôm nay: tiền
+tiêu vặt, thời gian chơi game, khoảng cách đi lại, điểm số, thể thao,
+nấu ăn, hoặc thiết kế phòng học.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Đặt một câu hỏi có thể trả lời bằng toán.
+\item
+  Ghi ít nhất hai đại lượng và đơn vị.
+\item
+  Dùng một thuật ngữ song ngữ, ví dụ \textbf{Scientific notation (ký
+  hiệu khoa học)}, trong phần giải thích.
+\item
+  Tính hoặc lập luận.
+\item
+  Viết một câu kết luận bắt đầu bằng: ``Điều này có nghĩa là\ldots{}''
+\end{enumerate}
+
+Ví dụ định hướng: Tính: (4 x 10\^{}7)(2.5 x 10\^{}-3). Viết ở ký hiệu
+khoa học.
+
+\hypertarget{bilingual-reading-drill-luyux1ec7n-ux111ux1ecdc-song-ngux1eef}{%
+\subsection{Bilingual Reading Drill (Luyện đọc song
+ngữ)}\label{bilingual-reading-drill-luyux1ec7n-ux111ux1ecdc-song-ngux1eef}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Đọc to 3 thuật ngữ tiếng Anh trong phần \textbf{Key Concepts (Khái
+  niệm trọng tâm)}.
+\item
+  Với mỗi thuật ngữ, nói một câu tiếng Việt bắt đầu bằng: ``Trong bài
+  này, \ldots{} có nghĩa là \ldots{}''
+\item
+  Viết một câu song ngữ kiểu: ``\textbf{Scientific notation} là \ldots{}
+  trong tiếng Việt.''
+\end{enumerate}
+
+\hypertarget{practice-ladder-buxe0i-tux1eadp-phuxe2n-tux1ea7ng}{%
+\subsection{Practice Ladder (Bài tập phân
+tầng)}\label{practice-ladder-buxe0i-tux1eadp-phuxe2n-tux1ea7ng}}
+
+\textbf{Level A - Fluency (thành thạo cơ bản).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Chép lại công thức, quy tắc, hoặc ý tưởng chính của bài bằng lời của
+  em.
+\item
+  Tạo một ví dụ số đơn giản hơn ví dụ chính rồi giải.
+\item
+  Giải bài kiểm tra nhanh: Tính: (4 x 10\^{}7)(2.5 x 10\^{}-3). Viết ở
+  ký hiệu khoa học.
+\end{enumerate}
+
+\textbf{Level B - Reasoning (lập luận).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Giải thích vì sao cách làm của em đúng mà không dùng câu ``vì công
+  thức nói vậy''.
+\item
+  Tìm một lỗi mà bạn khác có thể mắc trong bài này, rồi sửa lỗi đó.
+\item
+  Đổi ngữ cảnh của bài toán sang thể thao, tiền bạc, bản đồ, khoa học
+  hoặc game.
+\end{enumerate}
+
+\textbf{Level C - Challenge/AP bridge (thử thách).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  Tạo một bài toán mới có cùng cấu trúc nhưng số khác.
+\item
+  Viết lời giải theo mẫu AP mini-response: \textbf{define - compute -
+  interpret - justify}.
+\item
+  Nêu một điều kiện làm cho phương pháp hôm nay không còn áp dụng trực
+  tiếp.
+\end{enumerate}
+
+\textbf{Quick answer check (kiểm tra nhanh).} Bài Level A số 3: 1.0 x
+10\^{}5.
+
+\hypertarget{advanced-thinking-tux1b0-duy-nuxe2ng-cao}{%
+\subsection{Advanced Thinking (Tư duy nâng
+cao)}\label{advanced-thinking-tux1b0-duy-nuxe2ng-cao}}
+
+Giải thích bằng lời vì sao phương pháp của em đúng. Nếu có thể, hãy đưa
+ra hai cách: một cách tính toán và một cách nhìn bằng hình, bảng, hoặc
+câu chuyện.
+
+\textbf{Stretch prompt (câu hỏi mở rộng).} Nếu em phải dạy bài này cho
+một bạn nhỏ hơn 2 tuổi, em sẽ dùng hình ảnh, câu chuyện, hoặc ví dụ nào
+để bạn ấy hiểu mà không cần học thuộc?
+
+\hypertarget{self-assessment-rubric-bux1ea3ng-tux1ef1-ux111uxe1nh-giuxe1}{%
+\subsection{Self-Assessment Rubric (Bảng tự đánh
+giá)}\label{self-assessment-rubric-bux1ea3ng-tux1ef1-ux111uxe1nh-giuxe1}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 điểm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 điểm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3 điểm
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vocabulary (từ vựng) & Nhận ra thuật ngữ & Dùng đúng trong câu & Giải
+thích được song ngữ \\
+Skill (kỹ năng) & Làm theo ví dụ & Tự làm bài tương tự & Kiểm tra được
+lỗi \\
+Reasoning (lập luận) & Có đáp án & Có bước giải rõ & Có diễn giải vì sao
+đúng \\
+Application (ứng dụng) & Nêu ví dụ & Lập bài toán ngắn & Kết nối với đời
+sống hoặc lịch sử \\
+\end{longtable}
+
+Mục tiêu tối thiểu hôm nay: đạt 2 điểm ở hàng \textbf{Vocabulary} bằng
+cách dùng đúng \textbf{Scientific notation (ký hiệu khoa học)} trong một
+câu tiếng Việt có kèm thuật ngữ tiếng Anh.
+
+\hypertarget{answer-check-kiux1ec3m-tra-ux111uxe1p-uxe1n}{%
+\subsection{Answer Check (Kiểm tra đáp
+án)}\label{answer-check-kiux1ec3m-tra-ux111uxe1p-uxe1n}}
+
+Bài kiểm tra nhanh trong Practice Ladder: 1.0 x 10\^{}5.
+
+\hypertarget{teacherparent-prompt-gux1ee3i-uxfd-hux1ecfi-cux1ee7a-giuxe1o-viuxeanphux1ee5-huynh}{%
+\subsection{Teacher/Parent Prompt (Gợi ý hỏi của giáo viên/phụ
+huynh)}\label{teacherparent-prompt-gux1ee3i-uxfd-hux1ecfi-cux1ee7a-giuxe1o-viuxeanphux1ee5-huynh}}
+
+\begin{itemize}
+\tightlist
+\item
+  ``Con đang dùng khái niệm nào: Scientific notation (ký hiệu khoa học)
+  hay Power of ten (lũy thừa của 10)?''
+\item
+  ``Đơn vị hoặc ý nghĩa của đáp án là gì?''
+\item
+  ``Có ví dụ lịch sử hoặc ứng dụng nào làm con nhớ bài này hơn không?''
+\end{itemize}
+
+\end{document}

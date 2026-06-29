@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Binh Thư Yếu Lược Pickleball - Sách Chiến Thuật Toàn Tập</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #faf6ee;
+            @bottom-right {
+                content: "Trang " counter(page);
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 9pt;
+                color: #6e5d4f;
+            }
+            @bottom-left {
+                content: "Binh Thư Yếu Lược Pickleball | Tác giả: nthoach";
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 9pt;
+                color: #6e5d4f;
+                font-style: italic;
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #2b1f15;
+            background-color: #faf6ee;
+        }
+
+        .cover-page {
+            page-break-after: always;
+            height: 100%;
+            text-align: center;
+            padding-top: 30mm;
+        }
+
+        .cover-border {
+            border: 4px double #8a1717;
+            padding: 12mm;
+            min-height: 210mm;
+            position: relative;
+        }
+
+        .cover-badge {
+            font-size: 13pt;
+            letter-spacing: 5px;
+            color: #b8860b;
+            text-transform: uppercase;
+            margin-bottom: 8mm;
+            font-weight: bold;
+        }
+
+        .cover-title {
+            font-size: 30pt;
+            font-weight: bold;
+            color: #8a1717;
+            margin: 15mm 0 5mm 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cover-subtitle {
+            font-size: 15pt;
+            font-style: italic;
+            color: #5c4a3c;
+            margin-bottom: 28mm;
+        }
+
+        .cover-author {
+            font-size: 15pt;
+            font-weight: bold;
+            color: #8a1717;
+            margin-top: 35mm;
+            border-top: 2px solid #8a1717;
+            display: inline-block;
+            padding-top: 4mm;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cover-footer {
+            font-size: 9.5pt;
+            color: #7d6b5b;
+            margin-top: 18mm;
+        }
+
+        .front-matter {
+            page-break-after: always;
+        }
+
+        h1 {
+            font-size: 20pt;
+            color: #8a1717;
+            text-transform: uppercase;
+            border-bottom: 2px solid #8a1717;
+            padding-bottom: 6px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #b8860b;
+            text-transform: uppercase;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-left: 5px solid #8a1717;
+            padding-left: 12px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #2b1f15;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: justify;
+            text-indent: 10mm;
+        }
+
+        p.no-indent {
+            text-indent: 0;
+        }
+
+        .chapter {
+            page-break-before: always;
+        }
+
+        .chapter-intro {
+            background: #f4edd9;
+            border: 1px solid #c4b499;
+            padding: 14px 16px;
+            margin: 12px 0 22px 0;
+            page-break-inside: avoid;
+        }
+
+        .chapter-intro p {
+            text-indent: 0;
+            margin-bottom: 0;
+        }
+
+        .quote-block {
+            font-style: italic;
+            color: #4a3b2c;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 85%;
+            line-height: 1.6;
+            padding: 12px 0;
+            border-top: 1px dashed #b8860b;
+            border-bottom: 1px dashed #b8860b;
+            text-indent: 0;
+        }
+
+        .callout-box {
+            background-color: #f4edd9;
+            border-left: 6px solid #8a1717;
+            padding: 15px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+            border-radius: 3px;
+        }
+
+        .callout-title {
+            font-weight: bold;
+            color: #8a1717;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-size: 10.5pt;
+            letter-spacing: 0.5px;
+        }
+
+        .callout-box p {
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        .keyword-highlight {
+            color: #8a1717;
+            font-weight: bold;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 9px;
+            text-align: justify;
+        }
+
+        .toc {
+            page-break-after: always;
+        }
+
+        .toc ol {
+            list-style: upper-roman;
+            padding-left: 28px;
+        }
+
+        .toc li {
+            border-bottom: 1px dotted #c4b499;
+            padding-bottom: 5px;
+            margin-bottom: 9px;
+        }
+
+        .table-column-layout {
+            display: table;
+            width: 100%;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        .table-column-cell {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding: 0 15px;
+        }
+
+        .table-column-cell:first-child {
+            padding-left: 0;
+            border-right: 1px dashed #c4b499;
+        }
+
+        .table-column-cell:last-child {
+            padding-right: 0;
+        }
+
+        table.strategy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            page-break-inside: avoid;
+            font-size: 10pt;
+        }
+
+        table.strategy-table th {
+            background-color: #8a1717;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 11px 9px;
+            border: 1px solid #8a1717;
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+
+        table.strategy-table td {
+            padding: 11px 9px;
+            border: 1px solid #c4b499;
+            background-color: #ffffff;
+            vertical-align: top;
+        }
+
+        table.strategy-table tr:nth-child(even) td {
+            background-color: #fdfaf4;
+        }
+
+        .training-card {
+            border: 1px solid #c4b499;
+            background: #fffdf8;
+            padding: 14px;
+            margin: 16px 0;
+            page-break-inside: avoid;
+        }
+
+        .training-card h3 {
+            color: #8a1717;
+            margin-top: 0;
+        }
+
+        .infographic-page {
+            page-break-before: always;
+            page-break-after: always;
+            border: 4px double #8a1717;
+            background: #fbf3df;
+            padding: 12mm;
+            min-height: 235mm;
+        }
+
+        .infographic-page h1 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 18pt;
+            border-bottom: 2px solid #8a1717;
+        }
+
+        .infographic-subtitle {
+            text-align: center;
+            color: #6e5d4f;
+            font-style: italic;
+            margin: -8px 0 18px 0;
+            text-indent: 0;
+        }
+
+        .infographic-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 12px;
+            margin: 0 -12px;
+        }
+
+        .infographic-cell {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .infographic-panel {
+            background: #fffdf8;
+            border: 1px solid #c4b499;
+            padding: 13px;
+            min-height: 76mm;
+            page-break-inside: avoid;
+        }
+
+        .infographic-panel h2 {
+            margin-top: 0;
+            font-size: 12.5pt;
+        }
+
+        .tactic-card {
+            display: table;
+            width: 100%;
+            border-bottom: 1px dashed #c4b499;
+            padding: 8px 0;
+            page-break-inside: avoid;
+        }
+
+        .tactic-card:last-child {
+            border-bottom: 0;
+        }
+
+        .tactic-icon {
+            display: table-cell;
+            width: 34px;
+            height: 34px;
+            border: 2px solid #b8860b;
+            border-radius: 50%;
+            text-align: center;
+            vertical-align: middle;
+            color: #8a1717;
+            font-weight: bold;
+            font-size: 13pt;
+            background: #f4edd9;
+        }
+
+        .tactic-icon svg {
+            width: 21px;
+            height: 21px;
+            stroke: #8a1717;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: middle;
+            margin-top: 5px;
+        }
+
+        .tactic-text {
+            display: table-cell;
+            padding-left: 10px;
+            vertical-align: top;
+        }
+
+        .tactic-text p {
+            text-indent: 0;
+            margin-bottom: 0;
+        }
+
+        .principle {
+            color: #8a1717;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .court-diagram {
+            position: relative;
+            height: 135px;
+            border: 3px solid #8a1717;
+            background: #fdfaf4;
+            margin: 10px 0 14px 0;
+        }
+
+        .court-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            border-left: 2px solid #c4b499;
+        }
+
+        .kitchen-zone {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 48px;
+            height: 39px;
+            background: rgba(138, 23, 23, 0.16);
+            border-top: 2px solid #8a1717;
+            border-bottom: 2px solid #8a1717;
+            text-align: center;
+            color: #8a1717;
+            font-weight: bold;
+            padding-top: 8px;
+            text-transform: uppercase;
+        }
+
+        .split-step-mark {
+            text-align: center;
+            color: #6e5d4f;
+            font-size: 10pt;
+            border-top: 1px dashed #c4b499;
+            padding-top: 9px;
+            margin-top: 8px;
+        }
+
+        .shot-route {
+            color: #8a1717;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .graphic-source-box {
+            border: 1px solid #b8860b;
+            background: #ffffff;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 9pt;
+            color: #4f3f33;
+            page-break-inside: avoid;
+            white-space: pre-wrap;
+        }
+
+        .end-mark {
+            margin-top: 45px;
+            font-weight: bold;
+            border: 1px solid #8a1717;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover-page">
+        <div class="cover-border">
+            <div class="cover-badge">Tài Liệu Toàn Tập - Bản Chiến Thuật 2026</div>
+            <div class="cover-title">Binh Thư Yếu Lược<br>Pickleball</div>
+            <div class="cover-subtitle">Nghệ thuật lấy nhu khắc cương, lấy trí thắng lực<br>và điều quân khiển tướng trên sân đấu hiện đại</div>
+            <div class="cover-author">Tác giả: nthoach</div>
+            <div class="cover-footer">
+                Sách chiến thuật, giáo án luyện tập và sổ tay thi đấu dành cho người chơi nghiêm túc.<br>
+                Thiết kế theo phong vị binh pháp cổ điển, ứng dụng vào Pickleball hiện đại.
+            </div>
+        </div>
+    </div>
+
+    <div class="front-matter">
+        <div class="quote-block">
+            "Binh vô thường thế, thủy vô thường hình. Thắng không phải vì đánh mạnh hơn, mà vì biến hóa đúng lúc hơn."
+        </div>
+
+        <h1>Lời Nói Đầu: Khi Vợt Là Binh Khí, Sân Là Trận Địa</h1>
+        <p class="no-indent">
+            Pickleball nhìn qua có vẻ là một môn thể thao nhẹ nhàng: sân nhỏ, bóng nhựa rỗng, vợt phẳng và nhịp chơi thân thiện. Nhưng khi bước vào trình độ nghiêm túc, nó trở thành một trận đấu trí có tốc độ cao, nơi mỗi bước chân, mỗi góc vợt và mỗi lựa chọn thời điểm đều có thể xoay chuyển thế cục.
+        </p>
+        <p>
+            Cuốn sách này được viết như một bản binh thư thực dụng cho người chơi Pickleball. Nó không chỉ liệt kê kỹ thuật, mà còn sắp xếp kỹ thuật thành hệ thống: tư duy trước, thân pháp sau, rồi mới đến đòn đánh, đội hình, phản công, quản lý tâm lý và giáo án luyện tập.
+        </p>
+        <p>
+            Mục tiêu của sách không phải biến người chơi thành kẻ đánh bóng hung hãn hơn. Mục tiêu là giúp người chơi trở nên sáng hơn: biết khi nào phải mềm, khi nào phải ép, khi nào phải kiên nhẫn, khi nào phải ra đòn, và khi nào phải lùi một bước để chiếm lại cả trận địa.
+        </p>
+
+        <div class="callout-box">
+            <div class="callout-title">Cách đọc sách này</div>
+            <p>Đọc Quyển I và II để dựng nền tư duy. Từ Quyển III đến VI dùng để sửa kỹ thuật và chiến thuật. Quyển VII đến X là phần luyện tập, thi đấu và tự kiểm tra. Không cần đọc một lần cho hết; hãy quay lại từng mục sau mỗi buổi tập.</p>
+        </div>
+    </div>
+
+    <div class="toc">
+        <h1>Mục Lục Chiến Thuật</h1>
+        <ol>
+            <li>Đạo Làm Tướng: Tâm Thế, Kỷ Luật và Bản Lĩnh</li>
+            <li>Trận Địa: Luật Sân, Vùng Kitchen và Quản Lý Không Gian</li>
+            <li>Thân Pháp: Cầm Vợt, Bộ Chân, Nhịp Thở và Điểm Chạm</li>
+            <li>Kho Vũ Khí: Serve, Return, Dink, Drop, Drive, Volley và Reset</li>
+            <li>Đánh Đôi: Hợp Quân, Shadowing, Stacking và Giao Tiếp</li>
+            <li>Đánh Đơn: Kiểm Soát Toàn Sân và Tiêu Hao Thể Lực Đối Phương</li>
+            <li>Đọc Trận: Phân Tích Đối Thủ, Khai Thác Thói Quen và Đổi Nhịp</li>
+            <li>Tâm Lý Thi Đấu: Giữ Lửa, Giữ Lạnh và Phục Hồi Sau Sai Lầm</li>
+            <li>Giáo Án Rèn Quân: Kế Hoạch 8 Tuần và Bài Tập Trọng Điểm</li>
+            <li>Ma Trận Sai Lầm, Checklist Thi Đấu và Phụ Lục Ứng Dụng</li>
+        </ol>
+    </div>
+
+    <div class="infographic-page">
+        <h1>Quyển I: Đạo Làm Tướng &amp; Nền Tảng</h1>
+        <p class="infographic-subtitle">Book I: The General's Mindset &amp; Foundations</p>
+
+        <div class="infographic-grid">
+            <div class="infographic-cell">
+                <div class="infographic-panel">
+                    <h2>Tư Duy Tướng Lĩnh</h2>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">I</div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Kiên nhẫn (Patience)</span><br>
+                            <span class="principle">Dĩ đoản chế trường</span> - dùng soft game để kéo dài pha bóng, chờ thời điểm hoàn hảo thay vì tấn công vội.</p>
+                        </div>
+                    </div>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">II</div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Bình tĩnh (Calmness)</span><br>
+                            <span class="principle">Dĩ nhu khắc cương</span> - hấp thu lực, reset bóng thấp, điều khiển nhịp độ thay vì đối đầu sức mạnh.</p>
+                        </div>
+                    </div>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">III</div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Sáng suốt (Intelligence)</span><br>
+                            Đọc thói quen đối thủ, nhận ra điểm yếu, khai thác vùng chân, backhand và chicken wing đúng lúc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="infographic-cell">
+                <div class="infographic-panel">
+                    <h2>Trận Đồ Cơ Bản</h2>
+                    <p class="no-indent">Sân đấu được nhìn như một chiến trường. Vùng Kitchen là thành trì chết: ai kiểm soát vạch non-volley tốt hơn sẽ khống chế góc đánh và nhịp trận tốt hơn.</p>
+                    <div class="court-diagram">
+                        <div class="court-line"></div>
+                        <div class="kitchen-zone">Vùng Kitchen: Thành Trì Chết</div>
+                    </div>
+                    <div class="split-step-mark">
+                        <span class="keyword-highlight">Tầm kiểm soát NVZ &amp; Bước Tách:</span>
+                        giữ vị trí sát vạch, paddle trước ngực, split step đúng khoảnh khắc đối thủ chạm bóng.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Ý chính của trang I</div>
+            <p>Người chơi phải tư duy như một vị tướng: không thắng bằng một cú đánh đơn lẻ, mà thắng bằng tâm thế, vị trí và khả năng chờ đúng thời cơ.</p>
+        </div>
+    </div>
+
+    <div class="infographic-page">
+        <h1>Quyển II: Phép Dùng Đòn &amp; Điều Quân</h1>
+        <p class="infographic-subtitle">Book II: Method of Shots &amp; Troop Maneuvers</p>
+
+        <div class="infographic-grid">
+            <div class="infographic-cell">
+                <div class="infographic-panel">
+                    <h2>Phép Dùng Đòn</h2>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">
+                            <svg viewBox="0 0 24 24" aria-label="wave icon">
+                                <path d="M3 13c2.4-3 4.8-3 7.2 0s4.8 3 7.2 0c1.1-1.4 2.2-2.1 3.6-2.1"></path>
+                                <path d="M3 18c2.4-3 4.8-3 7.2 0s4.8 3 7.2 0c1.1-1.4 2.2-2.1 3.6-2.1"></path>
+                            </svg>
+                        </div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Dink Shot - Chất lượng Nhu</span><br>
+                            <span class="principle">Nghệ thuật kiểm soát:</span> dùng quỹ đạo mềm, thấp và chéo sân để giữ bóng dưới tầm tấn công.</p>
+                        </div>
+                    </div>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">
+                            <svg viewBox="0 0 24 24" aria-label="feather icon">
+                                <path d="M20 4c-6.5.4-11.3 3.5-14.4 9.2L4 20l6.8-1.6C16.5 15.3 19.6 10.5 20 4z"></path>
+                                <path d="M5 19l9-9"></path>
+                                <path d="M10 18l-2-4"></path>
+                                <path d="M14 15l-3-5"></path>
+                            </svg>
+                        </div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">3rd Shot Drop - Mở cánh cửa vào lưới</span><br>
+                            <span class="principle">Dẫn quân vào lưới:</span> thả bóng theo cung mềm rơi vào Kitchen để đội tiến lên an toàn.</p>
+                        </div>
+                    </div>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">
+                            <svg viewBox="0 0 24 24" aria-label="arrow icon">
+                                <path d="M3 12h16"></path>
+                                <path d="M13 6l6 6-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Deep Serve &amp; Return</span><br>
+                            <span class="principle">Chiếm thế chủ động:</span> dùng đường bóng sâu, dài và nhanh để khóa đối thủ ở cuối sân.</p>
+                        </div>
+                    </div>
+                    <p class="no-indent shot-route">Baseline → Deep Court → Kitchen Control</p>
+                </div>
+            </div>
+            <div class="infographic-cell">
+                <div class="infographic-panel">
+                    <h2>Chiến Thuật Điều Quân</h2>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">D</div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Đôi - Phối hợp Hợp Quân</span><br>
+                            <span class="principle">Giao tiếp &amp; Bọc lót:</span> hai người di chuyển đồng bộ, che trung lộ, gọi bóng rõ và giữ vai trò cụ thể.</p>
+                        </div>
+                    </div>
+                    <div class="tactic-card">
+                        <div class="tactic-icon">S</div>
+                        <div class="tactic-text">
+                            <p><span class="keyword-highlight">Đơn - Chiến thuật Độc Binh</span><br>
+                            <span class="principle">Đánh vào sơ hở:</span> bao quát toàn sân, đánh sâu hai góc, kéo đối thủ lệch vị trí rồi kết thúc vào khoảng trống.</p>
+                        </div>
+                    </div>
+                    <div class="callout-box">
+                        <div class="callout-title">Ý chính của trang II</div>
+                        <p>Đòn đánh chỉ có giá trị khi phục vụ đội hình. Dink để kiểm soát, drop để tiến quân, serve và return sâu để chiếm thế, phối hợp để không hở trận địa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển I: Đạo Làm Tướng - Tâm Thế, Kỷ Luật và Bản Lĩnh</h1>
+        <div class="chapter-intro">
+            <p>Người chơi có tay nhanh nhưng tâm loạn chỉ là dũng phu. Người chơi biết chờ, biết đọc, biết dừng và biết đánh đúng thời điểm mới có dáng dấp của một tướng lĩnh.</p>
+        </div>
+
+        <h2>1. Ba Gốc Rễ Của Người Chơi Mạnh</h2>
+        <ul>
+            <li><span class="keyword-highlight">Kiên nhẫn:</span> Trận đấu Pickleball giỏi thường không thắng bằng cú đánh đẹp nhất, mà thắng bằng việc không tặng đối phương lỗi dễ. Kiên nhẫn là khả năng giữ bóng thấp, giữ vị trí và chờ bóng cao.</li>
+            <li><span class="keyword-highlight">Bình tĩnh:</span> Khi đối phương tăng tốc, người mới thường căng tay và đánh trả bằng sức. Người có kinh nghiệm thả lỏng cổ tay, khóa mặt vợt và đưa bóng trở lại vùng Kitchen bằng cú reset.</li>
+            <li><span class="keyword-highlight">Sáng suốt:</span> Sáng suốt là nhìn thấy trước khi bóng tới: đối phương đang mất thăng bằng, tay vợt mở quá rộng, chân đứng chéo, hoặc đang lộ vùng vai phải - nơi thường gọi là chicken wing.</li>
+        </ul>
+
+        <h2>2. Kỷ Luật Không Đẹp Nhưng Thắng Trận</h2>
+        <p>
+            Kỷ luật trong Pickleball là làm đúng những việc nhỏ lặp lại hàng trăm lần: giữ paddle ở trước ngực, hạ trọng tâm, không lùi khỏi vạch Kitchen khi chưa bị ép, không tấn công bóng thấp, không đánh cú khó khi cú đơn giản đủ tốt.
+        </p>
+        <p>
+            Người chơi thiếu kỷ luật thường thua vì các lỗi không cần thiết: drive từ cuối sân khi chưa có thế, volley quá mạnh khi chỉ cần block, hoặc bước vào vùng transition rồi đứng lại như một bia bắn. Kỷ luật biến kỹ thuật bình thường thành hệ thống ổn định.
+        </p>
+
+        <div class="callout-box">
+            <div class="callout-title">Khẩu quyết của tướng lĩnh</div>
+            <p>Đừng hỏi "tôi có đánh thắng cú này không?" Hãy hỏi "cú này giúp đội của tôi chiếm vị trí tốt hơn hay không?"</p>
+        </div>
+
+        <h2>3. Dĩ Nhu Khắc Cương</h2>
+        <p>
+            Trong Pickleball, bóng mạnh không phải lúc nào cũng nguy hiểm. Bóng mạnh nhưng cao, thẳng và thiếu góc có thể bị phản công. Bóng mềm nhưng thấp, xoáy và đặt đúng chân lại khiến đối phương không thể tấn công. Vì vậy, nhu không phải là yếu. Nhu là khả năng điều khiển tốc độ để buộc đối thủ tự đánh hỏng.
+        </p>
+        <p>
+            Khi đối phương đập bóng liên tục, mục tiêu không phải đập lại. Mục tiêu là hấp thu lực, trả bóng thấp và làm họ phải đánh thêm một cú nữa. Sức mạnh của bạn nằm ở việc làm cho đòn mạnh của họ trở nên vô dụng.
+        </p>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển II: Trận Địa - Luật Sân, Vùng Kitchen và Không Gian</h1>
+        <div class="chapter-intro">
+            <p>Sân Pickleball nhỏ, nhưng không gian chiến thuật rất sâu. Ai hiểu vùng nào đáng chiếm, vùng nào phải tránh, người đó đã thắng một nửa trước khi bóng được giao.</p>
+        </div>
+
+        <h2>1. Kitchen Là Thành Trì</h2>
+        <p>
+            Non-Volley Zone, thường gọi là Kitchen, là vùng quyết định của trận đấu. Đứng sát vạch Kitchen giúp bạn cắt góc bóng, giảm thời gian phản ứng của đối phương và mở rộng khả năng đánh chéo. Nhưng bước sai vào Kitchen khi volley sẽ mất điểm ngay. Vì vậy Kitchen vừa là thành trì, vừa là bẫy.
+        </p>
+        <p>
+            Người chơi phải học cảm giác "đứng ngoài mà kiểm soát bên trong". Mũi chân có thể sát vạch, thân người nghiêng nhẹ về trước, paddle ở trước ngực. Khi bóng thấp, bạn dink. Khi bóng cao, bạn volley. Khi bị ép mạnh, bạn block hoặc reset.
+        </p>
+
+        <h2>2. Ba Vùng Trận Địa</h2>
+        <div class="table-column-layout">
+            <div class="table-column-cell">
+                <h3>Vùng Baseline</h3>
+                <p>Đây là nơi bắt đầu điểm bóng, nhưng không phải nơi muốn ở lâu. Từ baseline, ưu tiên là giao sâu, trả sâu, hoặc thực hiện third-shot drop để tiến lên.</p>
+                <h3>Vùng Transition</h3>
+                <p>Đây là vùng nguy hiểm nhất vì bóng thường rơi vào chân. Không nên đóng quân ở đây. Nếu bị kẹt, hãy split step, hạ thấp và reset bóng.</p>
+            </div>
+            <div class="table-column-cell">
+                <h3>Vùng Kitchen Line</h3>
+                <p>Đây là nơi đội mạnh muốn chiếm. Khi cả hai người cùng đứng vững ở vạch Kitchen, đội hình có thể tấn công, phòng thủ và ép góc hiệu quả nhất.</p>
+                <h3>Trung Lộ</h3>
+                <p>Trung lộ là cửa thành. Trong đánh đôi, bóng giữa hai người thường nguy hiểm hơn bóng ra biên vì nó gây do dự. Cần có quy tắc rõ ai lấy bóng giữa.</p>
+            </div>
+        </div>
+
+        <h2>3. Luật Hai Nảy và Ý Nghĩa Chiến Thuật</h2>
+        <p>
+            Sau giao bóng, bóng phải nảy một lần ở sân nhận và một lần ở sân giao trước khi volley được phép. Luật này tạo ra cuộc đua chiếm lưới. Đội nhận thường có lợi thế lên trước vì người trả bóng có thể đánh sâu rồi chạy lên. Đội giao cần cú đánh thứ ba tốt để trung hòa lợi thế đó.
+        </p>
+
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th>Giai đoạn</th>
+                    <th>Mục tiêu</th>
+                    <th>Lỗi thường gặp</th>
+                    <th>Cách sửa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Giao bóng</td>
+                    <td>Đưa bóng sâu, an toàn, gây áp lực bước đầu.</td>
+                    <td>Giao quá nông hoặc quá rủi ro.</td>
+                    <td>Nhắm 1/3 cuối sân, ưu tiên độ sâu hơn tốc độ.</td>
+                </tr>
+                <tr>
+                    <td>Trả giao</td>
+                    <td>Đánh sâu để có thời gian lên Kitchen.</td>
+                    <td>Trả ngắn khiến đối thủ có third-shot dễ.</td>
+                    <td>Đánh cao qua lưới, sâu về chân sau của đối thủ.</td>
+                </tr>
+                <tr>
+                    <td>Cú thứ ba</td>
+                    <td>Drop để vào lưới hoặc drive để tạo bóng yếu.</td>
+                    <td>Drive bừa khi đội chưa sẵn sàng.</td>
+                    <td>Chọn theo độ cao bóng và vị trí đối phương.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển III: Thân Pháp - Cầm Vợt, Bộ Chân, Nhịp Thở và Điểm Chạm</h1>
+        <div class="chapter-intro">
+            <p>Đòn đánh tốt không bắt đầu từ cánh tay. Nó bắt đầu từ chân đứng đúng, thân giữ thăng bằng, mắt nhìn bóng và mặt vợt ổn định.</p>
+        </div>
+
+        <h2>1. Cầm Vợt và Mặt Vợt</h2>
+        <p>
+            Kiểu cầm vợt trung tính, gần với continental grip, giúp người chơi chuyển nhanh giữa dink, volley, block, reset và overhead. Nếu cầm quá thiên forehand, backhand volley sẽ chậm. Nếu cầm quá đóng, dink và drop dễ rúc lưới.
+        </p>
+        <p>
+            Mặt vợt là cánh cửa điều khiển đường bóng. Mở quá nhiều thì bóng bổng; đóng quá nhiều thì bóng rúc lưới. Hãy học cảm giác mặt vợt ổn định trước khi tăng lực.
+        </p>
+
+        <h2>2. Bộ Chân: Split Step Là Trống Lệnh</h2>
+        <p>
+            Split step là cú nhún nhẹ đúng khoảnh khắc đối phương chạm bóng. Nó không phải động tác trang trí. Nó là cách cơ thể ngừng trôi, hạ trọng tâm và sẵn sàng phản ứng sang mọi hướng.
+        </p>
+        <p>
+            Người mới thường chạy liên tục rồi đánh khi thân đang nghiêng. Người chơi tốt chạy, dừng, split step, rồi đánh. Thứ tự này tạo ra sự ổn định trong mọi cú chạm bóng.
+        </p>
+
+        <h2>3. Điểm Chạm Bóng</h2>
+        <ul>
+            <li><span class="keyword-highlight">Trước thân:</span> Phần lớn cú volley, block và dink phải được chạm trước thân để giữ quyền kiểm soát.</li>
+            <li><span class="keyword-highlight">Ở tầm thấp:</span> Khi bóng thấp hơn lưới, ưu tiên nâng mềm hoặc dink. Đừng speed-up từ vị trí này.</li>
+            <li><span class="keyword-highlight">Ở tầm cao:</span> Khi bóng cao hơn lưới và thân đã thăng bằng, có thể tấn công xuống chân hoặc vào khoảng trống.</li>
+        </ul>
+
+        <div class="callout-box">
+            <div class="callout-title">Bài kiểm tra thân pháp</div>
+            <p>Nếu sau cú đánh bạn bị ngã về trước, lùi ra sau hoặc xoay quá đà, nghĩa là cú đánh đó chưa được tạo ra từ nền vững. Sửa chân trước khi sửa tay.</p>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển IV: Kho Vũ Khí - Các Cú Đánh Cốt Lõi</h1>
+        <div class="chapter-intro">
+            <p>Mỗi cú đánh là một binh chủng. Không có binh chủng nào tự thắng cả trận. Chiến thắng đến từ việc dùng đúng binh chủng ở đúng địa hình.</p>
+        </div>
+
+        <h2>1. Serve: Khai Trận Bằng Độ Sâu</h2>
+        <p>
+            Serve tốt không nhất thiết phải ăn điểm trực tiếp. Serve tốt ép đối thủ trả bóng khó, làm họ chậm lên lưới và tạo điều kiện cho cú thứ ba. Ưu tiên độ sâu, độ xoáy vừa đủ và nhịp lặp ổn định.
+        </p>
+
+        <h2>2. Return: Chiếm Lưới Bằng Một Cú Đánh</h2>
+        <p>
+            Return nên sâu và có độ cao an toàn. Người trả bóng phải dùng cú return để mua thời gian tiến lên Kitchen. Nếu return ngắn, đối thủ sẽ có cú thứ ba dễ và đội nhận mất lợi thế tự nhiên.
+        </p>
+
+        <h2>3. Dink: Bộ Binh Giữ Đất</h2>
+        <p>
+            Dink là cú đánh mềm rơi vào Kitchen, dùng để giữ bóng thấp và kéo đối phương vào cuộc đấu kiên nhẫn. Dink chéo sân an toàn hơn dink thẳng vì đường bóng dài hơn và lưới thấp hơn ở giữa.
+        </p>
+        <p>
+            Dink giỏi không phải lúc nào cũng thấp giống nhau. Có lúc cần dink sâu vào chân, có lúc dink ngắn để kéo đối thủ lên, có lúc đổi xoáy để làm họ mất cảm giác.
+        </p>
+
+        <h2>4. Third-Shot Drop: Cầu Phao Vào Thành</h2>
+        <p>
+            Third-shot drop là cú đánh từ cuối sân rơi mềm vào Kitchen, giúp đội giao tiến lên. Cú drop tốt có quỹ đạo cao vừa đủ qua lưới, rơi xuống trước khi đối thủ có thể volley tấn công.
+        </p>
+        <p>
+            Đừng nghĩ drop là cú đánh yếu. Drop là cú đánh chiến lược: nó biến thế bị ép từ baseline thành thế trung lập ở Kitchen.
+        </p>
+
+        <h2>5. Drive: Kỵ Binh Xung Phong</h2>
+        <p>
+            Drive dùng để tạo áp lực, nhưng nếu dùng sai sẽ tự sát. Drive tốt thường nhắm vào chân, hông hoặc vùng chicken wing. Drive không nên chỉ đánh nhanh; nó phải buộc đối thủ trả bóng nổi lên hoặc trả bóng ngắn để bạn tiến vào.
+        </p>
+
+        <h2>6. Volley, Block và Reset</h2>
+        <p>
+            Volley là đánh bóng trước khi bóng nảy. Ở Kitchen, volley ngắn và gọn thường hiệu quả hơn vung tay dài. Block dùng để chặn bóng mạnh. Reset dùng để đưa pha bóng từ tốc độ cao trở lại trạng thái mềm trong Kitchen.
+        </p>
+        <p>
+            Reset là kỹ thuật cứu trận. Khi bị tấn công vào chân ở transition zone, hãy hạ thấp gối, mở mặt vợt vừa đủ và hấp thu lực để bóng rơi lại vào Kitchen.
+        </p>
+
+        <h2>7. Lob và Overhead</h2>
+        <p>
+            Lob dùng để phá đội hình đối thủ khi họ áp sát Kitchen quá mạnh. Lob tốt phải đủ cao và đủ sâu. Lob ngắn là quà tặng cho overhead. Overhead cần đánh xuống khoảng trống hoặc vào chân, không nhất thiết phải đánh bằng toàn lực.
+        </p>
+
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th>Cú đánh</th>
+                    <th>Dùng khi nào</th>
+                    <th>Điểm nhắm tốt</th>
+                    <th>Tránh điều gì</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dink</td>
+                    <td>Bóng thấp, đang đấu ở Kitchen.</td>
+                    <td>Chân đối thủ, góc chéo, khoảng trống ngắn.</td>
+                    <td>Dink quá cao hoặc quá vội đổi hướng.</td>
+                </tr>
+                <tr>
+                    <td>Drop</td>
+                    <td>Đội bạn còn ở baseline hoặc transition.</td>
+                    <td>Giữa Kitchen, lệch backhand đối thủ.</td>
+                    <td>Đánh phẳng như drive hoặc thả quá ngắn.</td>
+                </tr>
+                <tr>
+                    <td>Drive</td>
+                    <td>Bóng cao, đối thủ đứng lùi hoặc hở thân.</td>
+                    <td>Chân, hông, chicken wing.</td>
+                    <td>Đánh thẳng vào vợt đối thủ ở tầm cao.</td>
+                </tr>
+                <tr>
+                    <td>Reset</td>
+                    <td>Bị tấn công ở transition hoặc thấp dưới lưới.</td>
+                    <td>Kitchen giữa sân.</td>
+                    <td>Căng tay, bật bóng lên quá cao.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển V: Đánh Đôi - Hợp Quân, Shadowing và Giao Tiếp</h1>
+        <div class="chapter-intro">
+            <p>Đánh đôi không phải hai người giỏi đứng cạnh nhau. Đánh đôi là một đội hình biết thở cùng nhịp, dịch chuyển cùng hướng và che khuyết điểm cho nhau.</p>
+        </div>
+
+        <h2>1. Shadowing: Di Chuyển Như Một Khối</h2>
+        <p>
+            Khi bóng sang biên trái, cả hai người không đứng yên ở vị trí cũ. Cả đội dịch sang trái để bịt đường thẳng biên và giữ khoảng cách giữa hai người. Khi bóng sang biên phải, đội dịch sang phải. Khoảng cách lý tưởng giữa hai người đủ gần để che trung lộ, nhưng đủ xa để không dẫm chân nhau.
+        </p>
+
+        <h2>2. Ai Lấy Bóng Giữa?</h2>
+        <p>
+            Bóng giữa sân cần quy ước trước. Thường người có forehand ở giữa sẽ ưu tiên lấy. Tuy nhiên, nếu bóng đi rõ về phía người còn lại, người gần bóng hơn phải chủ động gọi. Giao tiếp ngắn là đủ: "tôi", "bạn", "để", "lùi", "lên".
+        </p>
+
+        <h2>3. Stacking: Dựng Đội Hình Theo Vũ Khí Mạnh</h2>
+        <p>
+            Stacking là sắp xếp để mỗi người đứng đúng phía thuận lợi sau giao hoặc trả. Ví dụ, một người thuận tay trái và một người thuận tay phải có thể giữ hai forehand ở trung tâm, tạo lá chắn mạnh ở giữa sân. Stacking cần luyện di chuyển sau giao bóng để không rối vị trí.
+        </p>
+
+        <h2>4. Poach và Bait</h2>
+        <p>
+            Poach là người bên cạnh chủ động cắt sang lấy bóng để kết thúc điểm hoặc tạo áp lực. Bait là cố ý để lộ một khoảng tưởng như trống nhằm dụ đối thủ đánh vào, rồi chuẩn bị phản công. Hai chiến thuật này chỉ hiệu quả khi đồng đội hiểu nhau; nếu không, nó tạo ra khoảng trống chết.
+        </p>
+
+        <div class="callout-box">
+            <div class="callout-title">Khẩu lệnh tối thiểu trong đánh đôi</div>
+            <p>Trước trận: thống nhất ai lấy bóng giữa, khi nào đổi vị trí, ai gọi lob, ai che trung lộ. Trong trận: nói ngắn, rõ, không trách móc. Sau điểm: sửa một ý duy nhất.</p>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển VI: Đánh Đơn - Kiểm Soát Toàn Sân</h1>
+        <div class="chapter-intro">
+            <p>Đánh đơn là cuộc đấu giữa không gian và thể lực. Không ai che lưng cho bạn. Mỗi cú đánh phải vừa gây áp lực, vừa giúp bạn phục hồi vị trí.</p>
+        </div>
+
+        <h2>1. Nguyên Tắc Trung Tâm Động</h2>
+        <p>
+            Sau mỗi cú đánh, bạn không quay về đúng giữa sân hình học, mà quay về vị trí trung tâm của các góc mà đối thủ có thể đánh. Nếu bạn vừa đánh chéo sâu, trung tâm phòng thủ sẽ lệch theo hướng đó. Đây gọi là trung tâm động.
+        </p>
+
+        <h2>2. Đánh Sâu Trước, Đánh Rộng Sau</h2>
+        <p>
+            Trong đánh đơn, bóng sâu buộc đối thủ lùi và giảm góc tấn công. Khi đối thủ bị đẩy sâu, cú đánh rộng mới có ý nghĩa. Nếu đánh rộng quá sớm nhưng không sâu, đối thủ có thể phản góc lại và bạn sẽ bị kéo ra khỏi sân.
+        </p>
+
+        <h2>3. Lên Lưới Có Điều Kiện</h2>
+        <p>
+            Lên lưới trong đánh đơn rất mạnh nhưng cũng rủi ro. Chỉ nên lên sau cú approach sâu, cú drop tốt hoặc khi đối thủ bị kéo ra ngoài sân. Nếu lên lưới sau cú bóng nông, bạn tự mở cửa cho lob hoặc passing shot.
+        </p>
+
+        <h2>4. Tiêu Hao Đối Thủ</h2>
+        <p>
+            Đánh đơn không phải lúc nào cũng kết thúc nhanh. Có thể dùng chuỗi bóng sâu hai góc, sau đó đổi ngắn bất ngờ. Người có thể lực yếu sẽ lộ qua bước chân chậm, trả bóng ngắn và cú đánh thiếu kiểm soát sau ba đến năm pha di chuyển liên tục.
+        </p>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển VII: Đọc Trận - Phân Tích Đối Thủ và Đổi Nhịp</h1>
+        <div class="chapter-intro">
+            <p>Không có chiến thuật cố định thắng mọi người. Chiến thuật đúng là chiến thuật bám vào thói quen, điểm yếu và trạng thái hiện tại của đối thủ.</p>
+        </div>
+
+        <h2>1. Quan Sát Trong 5 Điểm Đầu</h2>
+        <p>
+            Năm điểm đầu không chỉ để ghi điểm. Đó là giai đoạn trinh sát. Hãy xem đối thủ yếu backhand hay forehand, có thích speed-up không, có trả giao sâu không, có lùi khi bị lob không, và có giữ bình tĩnh sau lỗi không.
+        </p>
+
+        <h2>2. Bốn Dấu Hiệu Có Thể Tấn Công</h2>
+        <ul>
+            <li>Bóng nổi cao hơn mép lưới.</li>
+            <li>Đối thủ đang lùi hoặc nghiêng người mất thăng bằng.</li>
+            <li>Mặt vợt đối thủ mở quá nhiều, chuẩn bị trả bóng bổng.</li>
+            <li>Khoảng trống giữa hai người trong đánh đôi bị kéo rộng.</li>
+        </ul>
+
+        <h2>3. Đổi Nhịp Để Bẻ Cảm Giác</h2>
+        <p>
+            Nếu trận đấu đang diễn ra theo nhịp đối thủ thích, hãy đổi nhịp. Đối thủ thích đánh nhanh thì dùng reset và dink sâu. Đối thủ thích dink lâu thì thỉnh thoảng speed-up đúng bóng cao. Đối thủ đứng sát lưới quá sớm thì lob sâu. Đổi nhịp không phải ngẫu nhiên; nó là cách phá thói quen.
+        </p>
+
+        <h2>4. Tấn Công Vào Quyết Định, Không Chỉ Vào Kỹ Thuật</h2>
+        <p>
+            Người chơi yếu kỹ thuật có thể sửa nhanh trong trận bằng cách đánh an toàn. Nhưng người bị rối quyết định sẽ tiếp tục chọn sai. Vì vậy, hãy tạo câu hỏi khó: bóng thấp hay cao, nhanh hay chậm, chéo hay thẳng, vào chân hay qua đầu. Khi đối thủ phải nghĩ quá nhiều, lỗi sẽ xuất hiện.
+        </p>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển VIII: Tâm Lý Thi Đấu - Giữ Lửa, Giữ Lạnh</h1>
+        <div class="chapter-intro">
+            <p>Tâm lý không phải lời khuyên mơ hồ. Nó là một hệ thống vận hành giữa các điểm bóng: thở, nhận lỗi, chọn chiến thuật và trở lại hiện tại.</p>
+        </div>
+
+        <h2>1. Sau Lỗi Phải Có Nghi Thức</h2>
+        <p>
+            Mỗi người chơi nên có nghi thức sau lỗi: thở ra, chạm paddle vào tay, nói một câu ngắn như "bóng kế tiếp", rồi vào vị trí. Nghi thức này ngăn lỗi trước kéo theo lỗi sau.
+        </p>
+
+        <h2>2. Không Trách Đồng Đội Trong Trận</h2>
+        <p>
+            Trách đồng đội có thể đúng về nội dung nhưng sai về thời điểm. Trong trận, trách móc làm đội hình co lại, giảm giao tiếp và phá nhuệ khí. Nếu cần sửa, nói một chỉ dẫn cụ thể: "giữ middle", "lùi khi lob", "để tôi lấy bóng giữa".
+        </p>
+
+        <h2>3. Khi Dẫn Điểm và Khi Bị Dẫn</h2>
+        <p>
+            Khi dẫn điểm, nguy hiểm lớn nhất là chủ quan và muốn kết thúc nhanh. Khi bị dẫn, nguy hiểm lớn nhất là hoảng và đánh quá rủi ro. Trong cả hai trường hợp, quay về nguyên tắc: giao sâu, trả sâu, đứng vững Kitchen, không tấn công bóng thấp.
+        </p>
+
+        <div class="quote-block">
+            "Người giữ được nhịp thở sẽ giữ được mặt vợt. Người giữ được mặt vợt sẽ giữ được trận."
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển IX: Giáo Án Rèn Quân - Kế Hoạch 8 Tuần</h1>
+        <div class="chapter-intro">
+            <p>Luyện tập tốt phải có chủ đề. Đừng chỉ đánh qua lại rồi hy vọng tiến bộ. Mỗi tuần cần một mục tiêu, một bài kiểm tra và một lỗi chính phải giảm.</p>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 1: Nền Tảng Chân và Paddle Ready</h3>
+            <p class="no-indent">Mục tiêu: luôn split step đúng lúc, paddle ở trước ngực, không đánh khi thân đang trôi.</p>
+            <ul>
+                <li>10 phút split step theo nhịp chạm bóng.</li>
+                <li>15 phút volley block nhẹ vào mục tiêu.</li>
+                <li>Đánh game ngắn, chỉ tính lỗi do mất thăng bằng.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 2: Dink Thấp và Dink Chéo</h3>
+            <p class="no-indent">Mục tiêu: giữ 20 bóng dink liên tục mà không nổi bóng quá cao.</p>
+            <ul>
+                <li>Dink chéo forehand 10 phút.</li>
+                <li>Dink chéo backhand 10 phút.</li>
+                <li>Dink đổi hướng sau mỗi 5 bóng.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 3: Third-Shot Drop</h3>
+            <p class="no-indent">Mục tiêu: 6/10 cú drop rơi vào Kitchen hoặc buộc đối thủ đánh bóng từ dưới lên.</p>
+            <ul>
+                <li>Drop từ baseline vào ba mục tiêu: trái, giữa, phải.</li>
+                <li>Drop rồi tiến một bước, split step, tiếp tục reset.</li>
+                <li>So sánh drop và drive theo vị trí bóng.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 4: Reset Ở Transition</h3>
+            <p class="no-indent">Mục tiêu: sống sót khi bị tấn công vào chân.</p>
+            <ul>
+                <li>Một người volley mạnh vừa phải, một người reset vào Kitchen.</li>
+                <li>Reset forehand, reset backhand, reset bằng block ngắn.</li>
+                <li>Chỉ lên Kitchen sau khi reset đủ thấp.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 5: Serve và Return Sâu</h3>
+            <p class="no-indent">Mục tiêu: 8/10 bóng vào 1/3 cuối sân.</p>
+            <ul>
+                <li>Serve sâu vào ba vùng: body, backhand, góc rộng.</li>
+                <li>Return cao, sâu, có thời gian lên lưới.</li>
+                <li>Đánh game chỉ được ghi điểm nếu serve hoặc return đủ sâu.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 6: Đánh Đôi và Shadowing</h3>
+            <p class="no-indent">Mục tiêu: hai người di chuyển cùng nhau, không hở trung lộ.</p>
+            <ul>
+                <li>Tập dịch trái phải theo bóng không cần đánh.</li>
+                <li>Gọi bóng giữa: "tôi", "bạn", "để".</li>
+                <li>Tập poach có tín hiệu trước.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 7: Tấn Công Đúng Bóng</h3>
+            <p class="no-indent">Mục tiêu: chỉ speed-up khi bóng cao hơn lưới và thân đã thăng bằng.</p>
+            <ul>
+                <li>Dink cho đến khi bóng nổi mới tấn công.</li>
+                <li>Nhắm chicken wing và chân đối thủ.</li>
+                <li>Sau speed-up phải sẵn sàng counter tiếp theo.</li>
+            </ul>
+        </div>
+
+        <div class="training-card">
+            <h3>Tuần 8: Mô Phỏng Thi Đấu</h3>
+            <p class="no-indent">Mục tiêu: áp dụng chiến thuật dưới áp lực điểm số.</p>
+            <ul>
+                <li>Chơi game đến 11, đổi chiến thuật sau mỗi 3 điểm.</li>
+                <li>Ghi lại 3 lỗi lặp lại nhiều nhất.</li>
+                <li>Đánh tie-break giả lập từ 8-8 để luyện tâm lý.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h1>Quyển X: Ma Trận Sai Lầm và Checklist Thi Đấu</h1>
+        <div class="chapter-intro">
+            <p>Sai lầm nếu được gọi tên sẽ dễ sửa. Sai lầm không được gọi tên sẽ lặp lại dưới nhiều hình thức khác nhau.</p>
+        </div>
+
+        <h2>1. Bát Điều Tránh Của Tướng Lĩnh Pickleball</h2>
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Sai lầm</th>
+                    <th>Hậu quả</th>
+                    <th>Cách sửa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Giao bóng nông</td>
+                    <td>Đối thủ dễ trả sâu và lên lưới trước.</td>
+                    <td>Nhắm vào 1/3 cuối sân, giảm rủi ro thay vì cố ăn điểm.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Đứng lâu ở transition</td>
+                    <td>Bị đánh vào chân, mất thế phòng thủ.</td>
+                    <td>Split step, reset thấp, rồi tiến tiếp hoặc lùi hẳn.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Tấn công bóng thấp</td>
+                    <td>Bóng rúc lưới hoặc bị counter.</td>
+                    <td>Chỉ speed-up khi bóng cao hơn mép lưới.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Không gọi bóng giữa</td>
+                    <td>Hai người do dự hoặc cùng lao vào bóng.</td>
+                    <td>Thống nhất forehand middle và khẩu lệnh ngắn.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Vung tay quá dài ở Kitchen</td>
+                    <td>Chậm trước hand battle và bóng dễ bay ra ngoài.</td>
+                    <td>Volley ngắn, mặt vợt chắc, khuỷu tay trước thân.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Lob thiếu sâu</td>
+                    <td>Tặng overhead dễ cho đối thủ.</td>
+                    <td>Lob chỉ khi đối thủ áp sát và bạn có thời gian mở mặt vợt.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Trách đồng đội</td>
+                    <td>Đội hình mất bình tĩnh, giao tiếp giảm.</td>
+                    <td>Chỉ nói chỉ dẫn chiến thuật cụ thể, không phán xét.</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Không đổi chiến thuật</td>
+                    <td>Đối thủ bắt nhịp và khai thác lặp lại.</td>
+                    <td>Sau 3 điểm thua cùng kiểu, phải đổi mục tiêu hoặc nhịp bóng.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. Checklist Trước Trận</h2>
+        <ul>
+            <li>Khởi động cổ tay, vai, hông, gối và cổ chân.</li>
+            <li>Đánh thử serve sâu, return sâu, dink chéo và reset.</li>
+            <li>Thống nhất với đồng đội: ai lấy bóng giữa, ai gọi lob, có stacking hay không.</li>
+            <li>Xác định mục tiêu 5 điểm đầu: trinh sát backhand, tốc độ chân và thói quen speed-up của đối thủ.</li>
+        </ul>
+
+        <h2>3. Checklist Trong Trận</h2>
+        <ul>
+            <li>Nếu lỗi liên tục: giảm tốc độ, tăng độ sâu, quay lại dink và drop.</li>
+            <li>Nếu bị ép ở chân: ưu tiên reset, không cố phản công.</li>
+            <li>Nếu đối thủ đứng sát lưới: thử lob sâu hoặc dink kéo rộng.</li>
+            <li>Nếu đội mất trung lộ: thu hẹp khoảng cách và gọi bóng rõ hơn.</li>
+        </ul>
+    </div>
+
+    <div class="chapter">
+        <h1>Phụ Lục I: Từ Điển Chiến Thuật Nhanh</h1>
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th>Thuật ngữ</th>
+                    <th>Ý nghĩa thực dụng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dink</td>
+                    <td>Cú đánh mềm rơi vào Kitchen, dùng để giữ bóng thấp và kéo đối thủ vào soft game.</td>
+                </tr>
+                <tr>
+                    <td>Drop</td>
+                    <td>Cú thả bóng từ xa vào Kitchen, thường dùng ở cú thứ ba để tiến lên lưới.</td>
+                </tr>
+                <tr>
+                    <td>Drive</td>
+                    <td>Cú đánh nhanh, thấp, dùng để tạo áp lực hoặc mở đường cho cú tiếp theo.</td>
+                </tr>
+                <tr>
+                    <td>Reset</td>
+                    <td>Cú giảm tốc bóng mạnh, đưa bóng trở lại Kitchen để trung hòa thế tấn công.</td>
+                </tr>
+                <tr>
+                    <td>Chicken Wing</td>
+                    <td>Vùng kẹt ở vai hoặc hông bên cầm vợt, nơi đối thủ khó chọn forehand hay backhand.</td>
+                </tr>
+                <tr>
+                    <td>Stacking</td>
+                    <td>Sắp xếp đội hình để giữ mỗi người ở phía có lợi nhất sau giao hoặc trả bóng.</td>
+                </tr>
+                <tr>
+                    <td>Poach</td>
+                    <td>Di chuyển cắt ngang để lấy bóng của đồng đội nhằm tấn công bất ngờ.</td>
+                </tr>
+                <tr>
+                    <td>Transition Zone</td>
+                    <td>Vùng giữa baseline và Kitchen, thường nguy hiểm vì bóng dễ rơi vào chân.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chapter">
+        <h1>Phụ Lục II: Cấu Trúc File Nguồn Đồ Họa</h1>
+        <p class="no-indent">
+            Phần dưới giữ tinh thần "file nguồn" của bản thiết kế ban đầu. Nó mô tả cách biến cuốn sách này thành infographic hai trang hoặc poster chiến thuật treo tại sân tập.
+        </p>
+
+        <div class="graphic-source-box">&lt;!-- FILE NGUỒN CẤU TRÚC ĐỒ HỌA: BINH THƯ YẾU LƯỢC PICKLEBALL --&gt;
+&lt;infographic-canvas orientation="landscape" resolution="300dpi" aspect-ratio="16:9"&gt;
+    &lt;theme-palette base="#faf6ee" primary="#8a1717" accent="#b8860b" text="#2b1f15" /&gt;
+    &lt;page id="1" title="Quyển I: Đạo Làm Tướng &amp; Nền Tảng"&gt;
+        &lt;section title="Tư duy Tướng Lĩnh"&gt;
+            &lt;item label="Kiên nhẫn" motto="Dĩ đoản chế trường" function="Soft Game, wait for perfect moment" /&gt;
+            &lt;item label="Bình tĩnh" motto="Dĩ nhu khắc cương" function="Absorb power, control pace" /&gt;
+            &lt;item label="Sáng suốt" function="Read opponent, find weaknesses" /&gt;
+        &lt;/section&gt;
+        &lt;section title="Trận Đồ Cơ Bản"&gt;
+            &lt;zone label="Vùng Kitchen: Thành Trì Chết" function="Maintain NVZ control" /&gt;
+            &lt;movement label="Tầm kiểm soát NVZ &amp; Bước Tách" function="Hold position and split-step on contact" /&gt;
+        &lt;/section&gt;
+    &lt;/page&gt;
+    &lt;page id="2" title="Quyển II: Phép Dùng Đòn &amp; Điều Quân"&gt;
+        &lt;section title="Phép Dùng Đòn"&gt;
+            &lt;shot icon="wave" label="Dink Shot" subtitle="Chất lượng Nhu" function="Nghệ thuật kiểm soát" /&gt;
+            &lt;shot icon="feather" label="3rd Shot Drop" subtitle="Mở cánh cửa vào lưới" function="Dẫn quân vào lưới" /&gt;
+            &lt;shot icon="arrow" label="Deep Serve &amp; Return" function="Chiếm thế chủ động" /&gt;
+        &lt;/section&gt;
+        &lt;section title="Chiến Thuật Điều Quân"&gt;
+            &lt;tactic label="Đôi" subtitle="Phối hợp Hợp Quân" function="Giao tiếp &amp; Bọc lót" /&gt;
+            &lt;tactic label="Đơn" subtitle="Chiến thuật Độc Binh" function="Đánh vào sơ hở" /&gt;
+        &lt;/section&gt;
+    &lt;/page&gt;
+&lt;/infographic-canvas&gt;</div>
+    </div>
+
+    <div class="chapter">
+        <h1>Lời Kết Của Tác Giả nthoach</h1>
+        <p class="no-indent">
+            Binh thư chỉ có giá trị khi được mang ra sân. Nếu chỉ đọc rồi để đó, mọi chiến thuật đều nằm yên trên giấy. Nếu đọc một mục, tập một bài, sửa một lỗi, rồi quay lại đọc tiếp, cuốn sách sẽ trở thành bản đồ tiến bộ.
+        </p>
+        <p>
+            Hãy nhớ: Pickleball không thưởng cho người nóng vội. Nó thưởng cho người biết dựng thế trận, kiên nhẫn giữ bóng thấp, đủ bình tĩnh để reset, đủ sáng suốt để nhận ra bóng cao, và đủ can đảm để tấn công khi thời cơ thật sự đến.
+        </p>
+        <p>
+            Chiếc paddle trên tay bạn không chỉ là dụng cụ. Nó là cây bút viết nên quyết định của bạn trong từng khoảnh khắc. Hãy viết bằng sự điềm tĩnh, bằng kỷ luật và bằng trí tuệ.
+        </p>
+
+        <div class="quote-block end-mark">
+            HẾT<br>
+            <span style="font-size: 10pt; font-weight: normal; color: #7d6b5b;">Bản quyền nội dung thuộc về tác giả nthoach - Kỷ nguyên Pickleball Trí Tuệ 2026.</span>
+        </div>
+    </div>
+</body>
+</html>
